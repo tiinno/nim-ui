@@ -105,7 +105,8 @@ isolated stylesheet instead of the default stylesheet and wrap only the pilot su
 
 It has no reset and declares only `--nim-*` tokens under the wrapper. It currently covers
 Button, Card, Text, and Separator (including their emitted dark-mode classes) and responds to
-an ancestor `.dark` or `[data-theme="dark"]`. Use the default `styles` entry for the complete kit.
+an ancestor `.dark` or `[data-theme="dark"]`. Portal components are outside this pilot contract;
+use the default `styles` entry for them and for the complete kit.
 
 ## License
 

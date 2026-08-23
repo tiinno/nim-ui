@@ -91,7 +91,8 @@ separate entry instead of the default stylesheet. Wrap the pilot subtree with `d
 
 This entry adds neither a reset nor global tokens. Its values are `--nim-*` variables scoped to
 the wrapper, and it supports Button, Card, Text, and Separator including their `.dark` and
-`[data-theme="dark"]` styling. Use the default `styles` entry for the complete component kit.
+`[data-theme="dark"]` styling. Portal components are outside this pilot contract; use the default
+`styles` entry for them and for the complete component kit.
 
 <Callout type="warn">
   Use `@import 'tailwindcss'`, not the `@tailwind base` / `@tailwind components` / `@tailwind utilities` directives. Those are v3 syntax. Under v4 they compile without erroring but leave you with a partial Tailwind: measured against `@tailwindcss/postcss` 4.3.1, `p-4` and `text-primary-600` still work while `rounded-4xl` and `p-18` are never generated at all.

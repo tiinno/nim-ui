@@ -41,11 +41,18 @@ describe('the isolated stylesheet package contract', () => {
 
     try {
       const command = process.platform === 'win32' ? process.env.ComSpec ?? 'cmd.exe' : 'pnpm';
+      const buildArgs = process.platform === 'win32'
+        ? ['/d', '/c', 'pnpm run build']
+        : ['run', 'build'];
       const packDestination = output.replace(/\\/g, '/');
       const args = process.platform === 'win32'
         ? ['/d', '/c', `pnpm pack --pack-destination ${packDestination}`]
         : ['pack', '--pack-destination', packDestination];
 
+      execFileSync(command, buildArgs, {
+        cwd: packageRoot,
+        stdio: 'pipe',
+      });
       execFileSync(command, args, {
         cwd: packageRoot,
         stdio: 'pipe',
@@ -62,6 +69,7 @@ describe('the isolated stylesheet package contract', () => {
       expect(stylesheet, 'The packed stylesheet must be non-empty.').not.toHaveLength(0);
       expect(stylesheet).toContain('--nim-color-primary-500');
       expect(stylesheet).not.toMatch(/--color-(?:primary|neutral|success|warning|error|info)-/);
+      expect(stylesheet).not.toMatch(/--font-/);
       expect(stylesheet).not.toMatch(/(?:^|[},])\s*(?:html|body|\*)[\s,{]/m);
       expect(stylesheet).not.toContain(':root');
       expect(stylesheet).toContain('[data-nim-ui] .bg-neutral-950');
@@ -73,5 +81,23 @@ describe('the isolated stylesheet package contract', () => {
     } finally {
       if (existsSync(output)) rmSync(output, { recursive: true, force: true });
     }
+  });
+
+  it('covers Button loading and CardLink styles without renaming the spinner keyframes', () => {
+    const stylesheet = readFileSync(join(packageRoot, 'src/styles-isolated.css'), 'utf8');
+
+    expect(stylesheet).toContain('[data-nim-ui] .animate-spin');
+    expect(stylesheet).toContain('@keyframes spin');
+    expect(stylesheet).toContain('[data-nim-ui] .sr-only');
+    expect(stylesheet).toContain('[data-nim-ui] .h-3');
+    expect(stylesheet).toContain('[data-nim-ui] .w-6');
+    expect(stylesheet).toContain('[data-nim-ui] .-ml-1');
+    expect(stylesheet).toContain('[data-nim-ui] .mr-2');
+    expect(stylesheet).toContain('[data-nim-ui] .opacity-25');
+    expect(stylesheet).toContain('[data-nim-ui] .opacity-75');
+    expect(stylesheet).toContain('[data-nim-ui] .focus-visible\\:outline-none:focus-visible');
+    expect(stylesheet).toContain('[data-nim-ui] .after\\:absolute::after');
+    expect(stylesheet).toContain('[data-nim-ui] .after\\:content-\\[\\\'\\\'\\]::after');
+    expect(stylesheet).toContain('[data-nim-ui] .has-\\[\\[data-card-link\\]\\:focus-visible\\]\\:outline-2:has([data-card-link]:focus-visible)');
   });
 });
