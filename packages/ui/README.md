@@ -79,6 +79,7 @@ extending variants, and the `cn()` helper.
 |---|---|
 | `@nim-ui/components` | Every component and its types |
 | `@nim-ui/components/styles` | Compiled stylesheet — import once |
+| `@nim-ui/components/styles/isolated` | Opt-in scoped styles for Button, Card, Text, and Separator inside `[data-nim-ui]` |
 | `@nim-ui/components/tokens.css` | The `@theme` token block on its own |
 | `@nim-ui/components/reduced-motion.css` | Opt-in blanket `prefers-reduced-motion` reset |
 | `@nim-ui/components/registry` | Component metadata as JSON |
@@ -86,6 +87,26 @@ extending variants, and the `cn()` helper.
 ## Peer dependencies
 
 React 19.2+ and React DOM 19.2+.
+
+## Isolated pilot stylesheet
+
+For an incremental pilot in an app that already owns its reset and token names, import the
+isolated stylesheet instead of the default stylesheet and wrap only the pilot surface:
+
+```css
+@import '@nim-ui/components/styles/isolated';
+```
+
+```tsx
+<section data-nim-ui>
+  <Card><Text>Queued work</Text><Separator /><Button>Open</Button></Card>
+</section>
+```
+
+It has no reset and declares only `--nim-*` tokens under the wrapper. It currently covers
+Button, Card, Text, and Separator (including their emitted dark-mode classes) and responds to
+an ancestor `.dark` or `[data-theme="dark"]`. Portal components are outside this pilot contract;
+use the default `styles` entry for them and for the complete kit.
 
 ## License
 

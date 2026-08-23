@@ -181,6 +181,7 @@ function componentsEntries(manifest: unknown = componentsManifest()): TarEntry[]
     { name: 'package/dist/index.js', body: 'export {};\n' },
     { name: 'package/dist/index.d.ts', body: 'export {};\n' },
     { name: 'package/dist/styles.css', body: '.x{color:red}\n' },
+    { name: 'package/dist/styles-isolated.css', body: '[data-nim-ui] .x{color:red}\n' },
     { name: 'package/src/registry/index.json', body: '[]\n' },
   ];
 }
