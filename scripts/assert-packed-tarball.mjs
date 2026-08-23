@@ -59,6 +59,7 @@ const REQUIRED_ENTRIES = {
       'dist/index.js',
       'dist/index.d.ts',
       'dist/styles.css',
+      'dist/styles-isolated.css',
       'src/registry/index.json',
     ],
     trees: [],

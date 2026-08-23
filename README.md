@@ -50,6 +50,9 @@ export default {
 @import '@nim-ui/components/styles';
 ```
 
+For a scoped compatibility pilot that does not add a reset or global tokens, import
+`@nim-ui/components/styles/isolated` and wrap the supported surface in `[data-nim-ui]`.
+
 ```tsx
 // src/main.tsx
 import './index.css';
