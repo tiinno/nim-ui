@@ -43,7 +43,7 @@ import {
         <Button size="sm">Create order</Button>
       </DataToolbarActions>
     </DataToolbar>
-    <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-2">
       <OrderViewsDemo />
       <ViewSwitcherActions aria-label="Saved view actions">
         <Button variant="outline" size="sm">Save view</Button>
@@ -60,7 +60,7 @@ const [view, setView] = useState('all');
     value="all"
     selected={view === 'all'}
     count={128}
-    meta="All active orders"
+    meta="Active"
     onSelect={setView}
   >
     All orders
@@ -69,7 +69,7 @@ const [view, setView] = useState('all');
     value="review"
     selected={view === 'review'}
     count={12}
-    meta="Manual approval"
+    meta="Manual"
     onSelect={setView}
   >
     Needs review
