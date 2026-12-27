@@ -47,6 +47,8 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
     const fieldId = (React.isValidElement(firstChild)
       ? ((firstChild.props as Record<string, unknown>).id as string)
       : undefined) ?? name;
+    // Generated rather than derived from `name`: two forms on one page often share field names.
+    const messageId = React.useId();
 
     return (
     <div
@@ -61,20 +63,24 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
         {label}
         {required && <span className="text-error-600 ml-1">*</span>}
       </label>
-      {React.Children.map(children, (child) =>
-        React.isValidElement(child)
-          ? React.cloneElement(child as React.ReactElement<Record<string, unknown>>, {
-              id: (child.props as Record<string, unknown>).id ?? name,
-            })
-          : child
-      )}
+      {React.Children.map(children, (child) => {
+        if (!React.isValidElement<Record<string, unknown>>(child)) return child;
+        return React.cloneElement(child, {
+          id: child.props.id ?? name,
+          'aria-describedby':
+            [child.props['aria-describedby'], (error || helperText) && messageId]
+              .filter(Boolean)
+              .join(' ') || undefined,
+          'aria-invalid': child.props['aria-invalid'] ?? (error ? true : undefined),
+        });
+      })}
       {helperText && !error && (
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p id={messageId} className="text-sm text-neutral-600 dark:text-neutral-400">
           {helperText}
         </p>
       )}
       {error && (
-        <p className="flex items-center gap-1.5 text-sm text-error-600 dark:text-error-400">
+        <p id={messageId} className="flex items-center gap-1.5 text-sm text-error-600 dark:text-error-400">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"

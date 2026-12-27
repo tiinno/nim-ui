@@ -5,7 +5,7 @@ description: Labeled form field wrapper with error messages, helper text, and re
 
 import { FormField, Input, Select, Textarea, Checkbox } from '@/components/nim';
 
-The FormField component wraps individual form controls with a label, optional helper text, error messages, and a required indicator. It handles the association between the label and its input via `htmlFor`, ensuring proper accessibility.
+The FormField component wraps individual form controls with a label, optional helper text, error messages, and a required indicator. It associates the label with its control via `htmlFor`, and the error or helper text via `aria-describedby`.
 
 ## Import
 
@@ -232,18 +232,18 @@ import { FormField } from '@nim-ui/components';
     {
       name: 'error',
       type: 'string',
-      description: 'Error message displayed in red below the form control',
+      description: 'Error message displayed in red below the form control. Also marks the control invalid and becomes its accessible description.',
     },
     {
       name: 'helperText',
       type: 'string',
-      description: 'Helper text displayed in gray below the form control. Hidden when an error is present.',
+      description: 'Helper text displayed in gray below the form control, and its accessible description. Hidden when an error is present.',
     },
     {
       name: 'required',
       type: 'boolean',
       default: 'false',
-      description: 'When true, displays a red asterisk (*) next to the label',
+      description: 'When true, displays a red asterisk (*) next to the label. Visual only: set required on the control as well.',
     },
     {
       name: 'children',
@@ -379,11 +379,13 @@ function ProfileSettings() {
 The FormField component ensures proper accessibility for form controls:
 
 - The `label` is rendered as an HTML `<label>` element associated with the input via `htmlFor` matching the `name` prop
-- Required fields include `aria-required="true"` in addition to the visual asterisk
-- Error messages are connected to the input via `aria-describedby` so screen readers announce them
-- Helper text is also connected via `aria-describedby` for screen reader users
+- With `error`, the control gets `aria-invalid="true"` and an `aria-describedby` pointing at the error message, so a screen reader reports both when focus lands on the field
+- With `helperText`, `aria-describedby` points at the helper text
 - When both error and helper text are provided, the error takes precedence to avoid confusion
-- The red asterisk on required fields includes `aria-hidden="true"` since the requirement is communicated programmatically
+- An `aria-describedby` already on the control is kept and the FormField message is added after it. An `aria-invalid` already on the control is left as it is
+- `required` only adds the visual asterisk, which is part of the label text. Set `required` on the control as well so that assistive technology reports it
+
+These attributes are passed as props to the direct child, so the child has to forward them to its focusable element. Native elements, Input, Textarea, NumberInput, PasswordInput, Checkbox and Switch do. Select, the date and time pickers, DateFilter, MultiSelect, TagsInput and FileUpload do not forward them yet, so an error on those controls is still visual only.
 
 ## Related Components
 
