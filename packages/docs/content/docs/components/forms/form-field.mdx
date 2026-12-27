@@ -99,7 +99,7 @@ import { FormField } from '@nim-ui/components';
 
 ## With Select
 
-`Select` renders no element of its own, so it cannot receive the label. Put the FormField inside the `Select`, directly around the `SelectTrigger`, and keep `SelectContent` outside it.
+Put the FormField inside the `Select`, directly around the `SelectTrigger`, so the label and any message reach the trigger. Keep `SelectContent` outside it.
 
 <ComponentPreview title="FormField with Select">
   <Select>
@@ -259,7 +259,7 @@ import { FormField } from '@nim-ui/components';
       name: 'children',
       type: 'ReactNode',
       required: true,
-      description: 'The form control element (Input, SelectTrigger, Textarea, etc.)',
+      description: 'The form control element (Input, Select, Textarea, etc.)',
     },
     {
       name: 'className',
@@ -407,7 +407,7 @@ The FormField component ensures proper accessibility for form controls:
 - An `aria-describedby` already on the control is kept and the FormField message is added after it. An `aria-invalid` already on the control is left as it is
 - `required` only adds the visual asterisk, which is part of the label text. Set `required` on the control as well so that assistive technology reports it
 
-These attributes are passed as props to the direct child, so the child has to forward them to its focusable element. Native elements, Input, Textarea, NumberInput, PasswordInput, Checkbox, Switch and SelectTrigger do. Select itself, the date and time pickers, DateFilter, MultiSelect, TagsInput and FileUpload do not forward them yet, so an error on those controls is still visual only.
+These attributes are passed as props to the direct child, so the child has to forward them to its focusable element. Native elements, Input, Textarea, NumberInput, PasswordInput, Checkbox and Switch do. Select, the date and time pickers, DateFilter, MultiSelect, TagsInput and FileUpload do not forward them yet, so an error on those controls is still visual only.
 
 ## Related Components
 
