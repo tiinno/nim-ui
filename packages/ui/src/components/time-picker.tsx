@@ -5,7 +5,8 @@ import { buttonVariants } from './button';
 
 type HourCycle = '12' | '24';
 
-export interface TimePickerProps {
+export interface TimePickerProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   value?: string;
   defaultValue?: string;
   onChange?: (time: string | undefined) => void;
@@ -78,6 +79,8 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
       disabled,
       className,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       name,
     },
     ref
@@ -102,6 +105,8 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
           <PopoverTrigger
             ref={ref}
             id={id}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             disabled={disabled}
             aria-label="Choose time"
             className={cn(

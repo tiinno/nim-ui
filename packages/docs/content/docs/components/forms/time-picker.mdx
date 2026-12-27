@@ -43,6 +43,9 @@ import { TimePicker } from '@nim-ui/components';
     { name: 'step', type: 'number', default: '15', description: 'Minute interval between options' },
     { name: 'hourCycle', type: "'12' | '24'", default: "'24'", description: 'Display format for option labels' },
     { name: 'min / max', type: 'string', description: 'Inclusive HH:mm bounds' },
+    { name: 'id', type: 'string', description: 'Id of the trigger, for FormField / label association' },
+    { name: 'aria-describedby', type: 'string', description: 'Id of the text that describes the control. FormField sets it' },
+    { name: 'aria-invalid', type: "boolean | 'true' | 'false' | 'grammar' | 'spelling'", description: 'Marks the control invalid for assistive technology. FormField sets it when it has an error' },
     { name: 'name', type: 'string', description: 'Renders a hidden input with the selected HH:mm value' },
   ]}
 />

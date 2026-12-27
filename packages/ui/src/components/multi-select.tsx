@@ -10,7 +10,8 @@ export interface MultiSelectOption {
   disabled?: boolean;
 }
 
-export interface MultiSelectProps {
+export interface MultiSelectProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   options: MultiSelectOption[];
   value?: string[];
   defaultValue?: string[];
@@ -42,6 +43,8 @@ const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>(
       disabled,
       className,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       name,
     },
     ref
@@ -83,6 +86,8 @@ const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>(
           <PopoverTrigger
             ref={ref}
             id={id}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             role="combobox"
             disabled={disabled}
             className={cn(

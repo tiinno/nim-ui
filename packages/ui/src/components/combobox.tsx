@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Command as CommandPrimitive } from 'cmdk';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
+import { FieldPropsContext, useFieldProps, type FieldProps } from '../lib/field-props';
 import { cn } from '../lib/utils';
 
 /**
@@ -34,7 +35,22 @@ import { cn } from '../lib/utils';
 // Combobox root — wraps Popover for open state management
 // ---------------------------------------------------------------------------
 
-const Combobox = PopoverPrimitive.Root;
+export type ComboboxProps = React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Root> & FieldProps;
+
+// Radix's root renders no DOM element, so what FormField passes goes to the trigger.
+const Combobox = ({
+  id,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
+  ...props
+}: ComboboxProps) => (
+  <FieldPropsContext.Provider
+    value={{ id, 'aria-describedby': ariaDescribedBy, 'aria-invalid': ariaInvalid }}
+  >
+    <PopoverPrimitive.Root {...props} />
+  </FieldPropsContext.Provider>
+);
+Combobox.displayName = 'Combobox';
 
 // ---------------------------------------------------------------------------
 // ComboboxTrigger
@@ -60,6 +76,7 @@ const ComboboxTrigger = React.forwardRef<
       className
     )}
     {...props}
+    {...useFieldProps(props)}
   >
     {children}
     <svg

@@ -40,7 +40,8 @@ import { buttonVariants } from './button';
 // DatePicker (single)
 // ---------------------------------------------------------------------------
 
-export interface DatePickerProps {
+export interface DatePickerProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   /** Current selected date (controlled). */
   value?: Date;
   /** Default date (uncontrolled). */
@@ -81,6 +82,8 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       disabled,
       className,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       name,
     },
     ref
@@ -100,6 +103,8 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
         <PopoverTrigger
           ref={ref}
           id={id}
+          aria-describedby={ariaDescribedBy}
+          aria-invalid={ariaInvalid}
           disabled={disabled}
           className={cn(
             buttonVariants({ variant: 'outline' }),
@@ -170,7 +175,8 @@ export interface DateRangePickerPreset {
   value: DateRange | (() => DateRange);
 }
 
-export interface DateRangePickerProps {
+export interface DateRangePickerProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   /** Current selected range (controlled). */
   value?: DateRange;
   /** Default range (uncontrolled). */
@@ -223,6 +229,8 @@ const DateRangePicker = React.forwardRef<
       disabled,
       className,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       presets,
       showPresets = true,
       fromName,
@@ -273,6 +281,8 @@ const DateRangePicker = React.forwardRef<
           <PopoverTrigger
             ref={ref}
             id={id}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
               buttonVariants({ variant: 'outline' }),

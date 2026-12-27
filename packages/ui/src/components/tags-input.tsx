@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 
-export interface TagsInputProps {
+export interface TagsInputProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   value?: string[];
   defaultValue?: string[];
   onChange?: (value: string[]) => void;
@@ -30,6 +31,8 @@ const TagsInput = React.forwardRef<HTMLInputElement, TagsInputProps>(
       className,
       inputClassName,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       name,
     },
     ref
@@ -146,6 +149,8 @@ const TagsInput = React.forwardRef<HTMLInputElement, TagsInputProps>(
           <input
             ref={ref}
             id={inputId}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             className={cn(
               'h-6 min-w-28 flex-1 bg-transparent px-1 text-sm text-neutral-900 outline-none placeholder:text-neutral-500 disabled:cursor-not-allowed dark:text-neutral-100 dark:placeholder:text-neutral-400',
               inputClassName

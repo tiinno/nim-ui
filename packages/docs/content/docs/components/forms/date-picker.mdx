@@ -327,6 +327,16 @@ Skip `value` / `onChange` and pass `defaultValue` to let the component manage it
       description: 'Input id for FormField / label association',
     },
     {
+      name: 'aria-describedby',
+      type: 'string',
+      description: 'Id of the text that describes the control. FormField sets it',
+    },
+    {
+      name: 'aria-invalid',
+      type: "boolean | 'true' | 'false' | 'grammar' | 'spelling'",
+      description: 'Marks the control invalid for assistive technology. FormField sets it when it has an error',
+    },
+    {
       name: 'name',
       type: 'string',
       description: 'Name attribute for native form submission (renders a hidden input with a YYYY-MM-DD ISO date value)',
@@ -398,6 +408,16 @@ Skip `value` / `onChange` and pass `defaultValue` to let the component manage it
       description: 'Input id for FormField / label association',
     },
     {
+      name: 'aria-describedby',
+      type: 'string',
+      description: 'Id of the text that describes the control. FormField sets it',
+    },
+    {
+      name: 'aria-invalid',
+      type: "boolean | 'true' | 'false' | 'grammar' | 'spelling'",
+      description: 'Marks the control invalid for assistive technology. FormField sets it when it has an error',
+    },
+    {
       name: 'fromName',
       type: 'string',
       description: 'Name attribute for the hidden start-date input (YYYY-MM-DD)',
@@ -430,7 +450,7 @@ Skip `value` / `onChange` and pass `defaultValue` to let the component manage it
 
 - Trigger is a button — fully keyboard-focusable with the same focus ring as other nim-ui controls
 - Popover manages focus: opens to the calendar grid, returns focus to the trigger on close
-- Pass an `id` and wire it to a `<label htmlFor>` (or use `FormField`) to announce the field to screen readers
+- Pass an `id` and wire it to a `<label htmlFor>` (or use `FormField`) to announce the field to screen readers. `FormField` also passes `aria-describedby` and `aria-invalid`, which go to the trigger
 - Calendar inherits the full keyboard support documented in [Calendar](/components/forms/calendar/)
 - Hidden input (`name` prop) ensures the date is submitted natively without losing semantic meaning
 
