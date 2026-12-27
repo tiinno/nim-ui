@@ -3,7 +3,7 @@ title: FormField
 description: Labeled form field wrapper with error messages, helper text, and required indicator
 ---
 
-import { FormField, Input, Select, Textarea, Checkbox } from '@/components/nim';
+import { FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, Checkbox } from '@/components/nim';
 
 The FormField component wraps individual form controls with a label, optional helper text, error messages, and a required indicator. It associates the label with its control via `htmlFor`, and the error or helper text via `aria-describedby`.
 
@@ -99,32 +99,38 @@ import { FormField } from '@nim-ui/components';
 
 ## With Select
 
+Put the FormField inside the `Select`, directly around the `SelectTrigger`, so the label and any message reach the trigger. Keep `SelectContent` outside it.
+
 <ComponentPreview title="FormField with Select">
-  <FormField label="Country" name="country" required>
-    <Select
-      options={[
-        { value: 'us', label: 'United States' },
-        { value: 'uk', label: 'United Kingdom' },
-        { value: 'ca', label: 'Canada' },
-        { value: 'au', label: 'Australia' },
-      ]}
-      placeholder="Select your country"
-    />
-  </FormField>
+  <Select>
+    <FormField label="Country" name="country" required>
+      <SelectTrigger className="w-64">
+        <SelectValue placeholder="Select your country" />
+      </SelectTrigger>
+    </FormField>
+    <SelectContent>
+      <SelectItem value="us">United States</SelectItem>
+      <SelectItem value="uk">United Kingdom</SelectItem>
+      <SelectItem value="ca">Canada</SelectItem>
+      <SelectItem value="au">Australia</SelectItem>
+    </SelectContent>
+  </Select>
 
   <PreviewCode>
 ```tsx
-<FormField label="Country" name="country" required>
-  <Select
-    options={[
-      { value: 'us', label: 'United States' },
-      { value: 'uk', label: 'United Kingdom' },
-      { value: 'ca', label: 'Canada' },
-      { value: 'au', label: 'Australia' },
-    ]}
-    placeholder="Select your country"
-  />
-</FormField>
+<Select>
+  <FormField label="Country" name="country" required>
+    <SelectTrigger className="w-64">
+      <SelectValue placeholder="Select your country" />
+    </SelectTrigger>
+  </FormField>
+  <SelectContent>
+    <SelectItem value="us">United States</SelectItem>
+    <SelectItem value="uk">United Kingdom</SelectItem>
+    <SelectItem value="ca">Canada</SelectItem>
+    <SelectItem value="au">Australia</SelectItem>
+  </SelectContent>
+</Select>
 ```
   </PreviewCode>
 </ComponentPreview>
@@ -167,16 +173,18 @@ import { FormField } from '@nim-ui/components';
     <FormField label="Email" name="email" required helperText="We will never share your email.">
       <Input type="email" placeholder="jane@example.com" />
     </FormField>
-    <FormField label="Role" name="role">
-      <Select
-        options={[
-          { value: 'dev', label: 'Developer' },
-          { value: 'designer', label: 'Designer' },
-          { value: 'pm', label: 'Product Manager' },
-        ]}
-        placeholder="Select your role"
-      />
-    </FormField>
+    <Select>
+      <FormField label="Role" name="role">
+        <SelectTrigger>
+          <SelectValue placeholder="Select your role" />
+        </SelectTrigger>
+      </FormField>
+      <SelectContent>
+        <SelectItem value="dev">Developer</SelectItem>
+        <SelectItem value="designer">Designer</SelectItem>
+        <SelectItem value="pm">Product Manager</SelectItem>
+      </SelectContent>
+    </Select>
     <FormField label="Message" name="message">
       <Textarea placeholder="Anything else you'd like to share?" rows={3} />
     </FormField>
@@ -194,16 +202,18 @@ import { FormField } from '@nim-ui/components';
   <FormField label="Email" name="email" required helperText="We will never share your email.">
     <Input type="email" placeholder="jane@example.com" />
   </FormField>
-  <FormField label="Role" name="role">
-    <Select
-      options={[
-        { value: 'dev', label: 'Developer' },
-        { value: 'designer', label: 'Designer' },
-        { value: 'pm', label: 'Product Manager' },
-      ]}
-      placeholder="Select your role"
-    />
-  </FormField>
+  <Select>
+    <FormField label="Role" name="role">
+      <SelectTrigger>
+        <SelectValue placeholder="Select your role" />
+      </SelectTrigger>
+    </FormField>
+    <SelectContent>
+      <SelectItem value="dev">Developer</SelectItem>
+      <SelectItem value="designer">Designer</SelectItem>
+      <SelectItem value="pm">Product Manager</SelectItem>
+    </SelectContent>
+  </Select>
   <FormField label="Message" name="message">
     <Textarea placeholder="Anything else you'd like to share?" rows={3} />
   </FormField>
@@ -265,7 +275,18 @@ import { FormField } from '@nim-ui/components';
 
 ```tsx
 import { useState } from 'react';
-import { Form, FormField, Input, Select, Checkbox, Button } from '@nim-ui/components';
+import {
+  Form,
+  FormField,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Checkbox,
+  Button,
+} from '@nim-ui/components';
 
 function RegistrationForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -317,18 +338,19 @@ function RegistrationForm() {
         <Input name="company" placeholder="Your company (optional)" />
       </FormField>
 
-      <FormField label="Role" name="role" required error={errors.role}>
-        <Select
-          name="role"
-          placeholder="Select your role"
-          options={[
-            { value: 'developer', label: 'Developer' },
-            { value: 'designer', label: 'Designer' },
-            { value: 'manager', label: 'Product Manager' },
-            { value: 'other', label: 'Other' },
-          ]}
-        />
-      </FormField>
+      <Select name="role">
+        <FormField label="Role" name="role" required error={errors.role}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select your role" />
+          </SelectTrigger>
+        </FormField>
+        <SelectContent>
+          <SelectItem value="developer">Developer</SelectItem>
+          <SelectItem value="designer">Designer</SelectItem>
+          <SelectItem value="manager">Product Manager</SelectItem>
+          <SelectItem value="other">Other</SelectItem>
+        </SelectContent>
+      </Select>
 
       <Checkbox label="I agree to the terms of service" name="terms" />
 
