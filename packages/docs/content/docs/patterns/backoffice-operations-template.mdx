@@ -1,6 +1,7 @@
 ---
 title: Backoffice Operations Template
 description: A full admin workspace composition using the backoffice UI kit primitives
+full: true
 ---
 
 import { BackofficeOperationsTemplateDemo } from '@/components/demos/BackofficeOperationsTemplateDemo';
@@ -44,8 +45,9 @@ export function OperationsWorkspace() {
               <MetricCard>{/* performance KPI */}</MetricCard>
               <MetricCard>{/* capacity KPI */}</MetricCard>
             </div>
-            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
-              <section>{/* ViewSwitcher, DataToolbar, FilterSummary, BulkActionBar, DataTable */}</section>
+            <div>{/* ViewSwitcher, DataToolbar, FilterSummary */}</div>
+            <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
+              <section>{/* DataTable, BulkActionBar */}</section>
               <RecordInspector>{/* selected record detail and actions */}</RecordInspector>
             </div>
           </AdminShellMain>

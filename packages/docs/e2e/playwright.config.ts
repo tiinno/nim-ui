@@ -65,6 +65,10 @@ export default defineConfig({
   // No retries on purpose. Every assertion here is a deterministic read of a
   // static build; a retry would convert a real flake into a silent pass.
   retries: 0,
+  // What CI resolves to on its own. Left to default on a many-core Windows dev
+  // machine, one browser per test makes serve-out stall on the shared chunks:
+  // 8 workers took 35s and 10 hit the 30s timeout, where 2 finish in 12s.
+  workers: 2,
   reporter: process.env.CI ? [['github'], ['list']] : [['list']],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,

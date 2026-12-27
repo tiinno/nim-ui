@@ -205,11 +205,13 @@ body {
 
 /* ---------- Editorial typography ---------- */
 /* Display serif on the page title + top-level section headings only.
-   h3+ stay in the grotesque so dense docs keep a clear hierarchy. */
-#nd-page h1,
-#nd-page h2,
-.fd-home h1,
-.fd-home h2 {
+   h3+ stay in the grotesque so dense docs keep a clear hierarchy.
+   Live demos are excluded: the kit sets no display face on its own headings,
+   so painting one here would show consumers a title they do not get. */
+#nd-page h1:not(.not-prose *),
+#nd-page h2:not(.not-prose *),
+.fd-home h1:not(.not-prose *),
+.fd-home h2:not(.not-prose *) {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.018em;
@@ -226,6 +228,11 @@ body {
 #nd-page > p.text-lg,
 #nd-page > .text-fd-muted-foreground:first-of-type {
   font-size: 1.075rem;
+}
+
+/* A page opened up with `full: true` widens for its demo, not for its prose. */
+#nd-page[data-full='true'] .prose > :is(p, ul, ol) {
+  max-width: 48rem;
 }
 
 /* ---------- Links ---------- */
