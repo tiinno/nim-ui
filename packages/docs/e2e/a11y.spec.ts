@@ -392,3 +392,33 @@ test('Tab reaches every enabled view, and Enter and Space choose it', async ({ p
     'Focus did not leave after the last enabled view, so the disabled one took a tab stop.'
   ).toHaveCount(0);
 });
+
+// ---------------------------------------------------------------------------
+// FormField — the message reaches the control, not just the page
+// ---------------------------------------------------------------------------
+
+test('a FormField message is the description of its input in the accessibility tree', async ({ page }) => {
+  await page.goto('/components/forms/form-field/');
+
+  // Chromium's own tree over CDP. `toHaveAccessibleDescription` would recompute
+  // the description in page script, which is what the jsdom tests already do.
+  const cdp = await page.context().newCDPSession(page);
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  const inputs = nodes
+    .filter((node) => node.role?.value === 'textbox')
+    .map((node) => ({
+      description: node.description?.value,
+      invalid: node.properties?.find((property) => property.name === 'invalid')?.value.value,
+    }));
+
+  expect(
+    inputs,
+    'No input is both invalid and described by the error text, so a screen-reader user landing on ' +
+      'the field hears neither that it is wrong nor why (WCAG 2.2 SC 3.3.1).'
+  ).toContainEqual({ description: 'Please enter a valid email address.', invalid: 'true' });
+
+  expect(inputs, 'The helper text is not the description of its input.').toContainEqual({
+    description: 'Must be at least 8 characters with one uppercase letter and one number.',
+    invalid: 'false',
+  });
+});
