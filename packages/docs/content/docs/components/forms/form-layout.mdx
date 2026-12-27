@@ -19,6 +19,10 @@ import {
   FormLayoutValidationSummary,
   Input,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Textarea,
 } from '@/components/nim';
 
@@ -60,26 +64,30 @@ import {
           <FormField label="Customer" name="customer-name" required>
             <Input placeholder="Northwind Supply" />
           </FormField>
-          <FormField label="Warehouse" name="warehouse">
-            <Select
-              options={[
-                { value: 'bkk-01', label: 'BKK-01 Primary' },
-                { value: 'bkk-02', label: 'BKK-02 Overflow' },
-                { value: 'cnx-01', label: 'CNX-01 North' },
-              ]}
-              placeholder="Select warehouse"
-            />
-          </FormField>
-          <FormField label="Risk level" name="risk-level">
-            <Select
-              options={[
-                { value: 'low', label: 'Low' },
-                { value: 'medium', label: 'Medium' },
-                { value: 'high', label: 'High' },
-              ]}
-              placeholder="Set risk"
-            />
-          </FormField>
+          <Select>
+            <FormField label="Warehouse" name="warehouse">
+              <SelectTrigger>
+                <SelectValue placeholder="Select warehouse" />
+              </SelectTrigger>
+            </FormField>
+            <SelectContent>
+              <SelectItem value="bkk-01">BKK-01 Primary</SelectItem>
+              <SelectItem value="bkk-02">BKK-02 Overflow</SelectItem>
+              <SelectItem value="cnx-01">CNX-01 North</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select>
+            <FormField label="Risk level" name="risk-level">
+              <SelectTrigger>
+                <SelectValue placeholder="Set risk" />
+              </SelectTrigger>
+            </FormField>
+            <SelectContent>
+              <SelectItem value="low">Low</SelectItem>
+              <SelectItem value="medium">Medium</SelectItem>
+              <SelectItem value="high">High</SelectItem>
+            </SelectContent>
+          </Select>
           <FormField label="Owner" name="owner">
             <Input placeholder="Ops reviewer" />
           </FormField>
