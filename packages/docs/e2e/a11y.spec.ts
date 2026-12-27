@@ -425,11 +425,13 @@ test('a FormField message is the description of its input in the accessibility t
 
 test('a FormField names and describes controls that are not plain inputs', async ({ page }) => {
   await page.goto('/components/forms/form/');
+  // Radix keeps slider thumbs at display: none until hydration has measured them.
+  await expect(page.getByRole('slider').first()).toBeVisible();
 
   const cdp = await page.context().newCDPSession(page);
   const { nodes } = await cdp.send('Accessibility.getFullAXTree');
   const controls = nodes
-    .filter((node) => ['combobox', 'button'].includes(node.role?.value))
+    .filter((node) => ['combobox', 'button', 'slider', 'spinbutton'].includes(node.role?.value))
     .map((node) => ({
       role: node.role?.value,
       name: node.name?.value,
@@ -441,10 +443,22 @@ test('a FormField names and describes controls that are not plain inputs', async
     { role: 'combobox', name: 'Queue', description: 'Choose a queue.', invalid: 'true' },
     { role: 'combobox', name: 'Owner', description: 'Assign an owner.', invalid: 'true' },
     { role: 'button', name: 'Due date', description: 'Pick a due date.', invalid: 'true' },
+    { role: 'button', name: 'Cutoff time', description: 'Pick a cutoff time.', invalid: 'true' },
+    { role: 'slider', name: 'Price Minimum value', description: 'Narrow the price range.', invalid: 'true' },
+    { role: 'slider', name: 'Price Maximum value', description: 'Narrow the price range.', invalid: 'true' },
+    { role: 'spinbutton', name: 'Seats', description: 'Only 3 seats are left.', invalid: 'true' },
   ]) {
     expect(
       controls,
-      `${expected.name} lost its label, its error or its invalid state on the way to the trigger.`
+      `${expected.name} lost its label, its error or its invalid state on the way to its focusable element.`
     ).toContainEqual(expected);
   }
+});
+
+test('a TimePicker with no label is named by its purpose and value', async ({ page }) => {
+  await page.goto('/components/forms/time-picker/');
+
+  await expect(
+    page.getByRole('button', { name: 'Choose time 17:00', exact: true }).first()
+  ).toBeVisible();
 });

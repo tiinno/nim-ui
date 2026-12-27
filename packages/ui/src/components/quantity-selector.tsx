@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { useFieldLabelId } from '../lib/field-props';
 import { cn } from '../lib/utils';
 
 /**
@@ -58,6 +59,7 @@ const QuantitySelector = React.forwardRef<
   QuantitySelectorProps
 >(({ className, value, min = 1, max = 99, size, onChange, ...props }, ref) => {
   const resolvedSize = size ?? 'md';
+  const labelId = useFieldLabelId(props.id);
 
   const handleDecrement = () => {
     const newValue = Math.max(min, value - 1);
@@ -116,6 +118,9 @@ const QuantitySelector = React.forwardRef<
         max={max}
         className={inputClass}
         aria-label="Quantity"
+        aria-labelledby={labelId}
+        aria-describedby={props['aria-describedby']}
+        aria-invalid={props['aria-invalid']}
       />
       <button
         type="button"

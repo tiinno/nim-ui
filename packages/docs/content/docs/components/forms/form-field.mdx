@@ -407,9 +407,9 @@ The FormField component ensures proper accessibility for form controls:
 - An `aria-describedby` already on the control is kept and the FormField message is added after it. An `aria-invalid` already on the control is left as it is
 - `required` only adds the visual asterisk, which is part of the label text. Set `required` on the control as well so that assistive technology reports it
 
-These attributes are passed as props to the direct child, so the child has to forward them to its focusable element. Native elements and the kit's Input, Textarea, NumberInput, PasswordInput, Checkbox, Switch, Select, Combobox, MultiSelect, TagsInput, FileUpload, DateFilter, and date and time pickers do. Select and Combobox render no element of their own and pass them on to their trigger. Inside a FormField, put a custom `id` on Select or Combobox rather than on the trigger, or the label loses its target.
+These attributes are passed as props to the direct child, so the child has to forward them to its focusable element. Native elements and the kit's Input, Textarea, NumberInput, PasswordInput, Checkbox, Switch, Select, Combobox, MultiSelect, TagsInput, FileUpload, DateFilter, Slider, QuantitySelector, and date and time pickers do. Select and Combobox render no element of their own and pass them on to their trigger. Inside a FormField, put a custom `id` on Select or Combobox rather than on the trigger, or the label loses its target.
 
-Two gaps remain. TimePicker takes the error, but its accessible name is always "Choose time" instead of the FormField label. Slider and QuantitySelector put the attributes on their wrapper, so an error on those is still visual only.
+Slider and QuantitySelector keep the `id` on their wrapper and copy the error and invalid state to each thumb or to the number input, which also takes its name from the label. On a range slider the names are the label plus "Minimum value" and "Maximum value". Clicking the label does not move focus into these two.
 
 A custom control needs to accept `id`, `aria-describedby` and `aria-invalid` and pass them to its focusable element.
 

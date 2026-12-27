@@ -108,7 +108,6 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
             aria-describedby={ariaDescribedBy}
             aria-invalid={ariaInvalid}
             disabled={disabled}
-            aria-label="Choose time"
             className={cn(
               buttonVariants({ variant: 'outline' }),
               'w-full justify-center text-center font-normal',
@@ -133,6 +132,8 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7v5l3 2" />
             </svg>
+            {/* Content rather than an aria-label, which would override an associated label. */}
+            <span className="sr-only">{'Choose time '}</span>
             <span className="min-w-0 truncate">
               {selected ? formatTimeLabel(selected, hourCycle) : placeholder}
             </span>

@@ -210,11 +210,11 @@ import { Form } from '@nim-ui/components';
   </PreviewCode>
 </ComponentPreview>
 
-## Errors on Select, Combobox and DatePicker
+## Errors on other controls
 
 Inside a FormField, these controls take the label and the error the same way an Input does.
 
-<ComponentPreview title="Errors on Select, Combobox and DatePicker">
+<ComponentPreview title="Errors on other controls">
   <FormFieldErrorsDemo />
 
   <PreviewCode>
@@ -240,6 +240,18 @@ Inside a FormField, these controls take the label and the error the same way an 
 
 <FormField label="Due date" name="due-date" error="Pick a due date.">
   <DatePicker />
+</FormField>
+
+<FormField label="Cutoff time" name="cutoff" error="Pick a cutoff time.">
+  <TimePicker />
+</FormField>
+
+<FormField label="Price" name="price" error="Narrow the price range.">
+  <Slider defaultValue={[20, 80]} />
+</FormField>
+
+<FormField label="Seats" name="seats" error="Only 3 seats are left.">
+  <QuantitySelector value={seats} onChange={setSeats} />
 </FormField>
 ```
   </PreviewCode>
