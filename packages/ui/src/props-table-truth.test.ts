@@ -85,12 +85,12 @@ import ts from 'typescript';
  *
  * ## Coverage, stated
  *
- * 90 component pages, 84 of which carry a table; 157 tables; 92 variant groups
+ * 90 component pages, 84 of which carry a table; 158 tables; 92 variant groups
  * a consumer can pass to an exported component, of which **92 are compared
  * against a documented row and none are left undocumented** (NIMUI-87 closed
  * the 8 that were; NIMUI-91 added `RecordInspectorFooter`'s density group —
  * the part NIMUI-89 left out — and documented it in the same change, so the
- * count rose by one without opening a gap). 30 tables belong to components
+ * count rose by one without opening a gap). 29 tables belong to components
  * that declare no props type, and a separate assertion proves those
  * components reference no cva — so "nothing to check there" is a fact rather
  * than an assumption.
@@ -296,7 +296,7 @@ const EXPECTED_SCAN = {
   /** Documentation pages under `content/docs/components`. */
   pages: 90,
   /** `<PropsTable>` blocks found on them. */
-  tables: 157,
+  tables: 158,
   /** Variant groups an exported component accepts as props. */
   consumerFacingGroups: 92,
   /**
@@ -305,7 +305,7 @@ const EXPECTED_SCAN = {
    * below proves none of them hides a cva; the count is here so that a jump in
    * it has to be looked at.
    */
-  tablesWithoutAPropsDeclaration: 30,
+  tablesWithoutAPropsDeclaration: 29,
   /** Table rows compared against a cva group. */
   comparisons: 92,
   /** Of those, compared value-for-value (the rest are boolean groups). */

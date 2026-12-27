@@ -162,6 +162,44 @@ Mark individual items as disabled — they remain visible but can't be selected.
 
 ## Props
 
+### Combobox
+
+<PropsTable
+  props={[
+    {
+      name: 'open',
+      type: 'boolean',
+      description: 'Controlled open state',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'false',
+      description: 'Initial open state for uncontrolled usage',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      description: 'Callback fired when the open state changes',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      description: 'Id passed to ComboboxTrigger, for FormField / label association. Inside a FormField, set a custom id here rather than on the trigger',
+    },
+    {
+      name: 'aria-describedby',
+      type: 'string',
+      description: 'Id of the text that describes the control. Passed to the trigger, after any of its own. FormField sets it',
+    },
+    {
+      name: 'aria-invalid',
+      type: "boolean | 'true' | 'false' | 'grammar' | 'spelling'",
+      description: 'Marks the control invalid for assistive technology. Passed to the trigger unless it has its own. FormField sets it when it has an error',
+    },
+  ]}
+/>
+
 ### ComboboxContent
 
 <PropsTable
@@ -213,6 +251,7 @@ Mark individual items as disabled — they remain visible but can't be selected.
 ## Accessibility
 
 - Trigger has `role="combobox"` and supports `aria-expanded` via Radix Popover state
+- Inside a `FormField`, the label and the error or helper text are associated with the trigger
 - Full keyboard support through cmdk: Arrow Up/Down to navigate, Enter to select, Escape to close
 - Typing in `ComboboxInput` filters items with fuzzy matching
 - Active item tracked with `aria-activedescendant`, highlighted via `data-[selected=true]`

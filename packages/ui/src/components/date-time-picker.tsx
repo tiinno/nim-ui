@@ -23,7 +23,8 @@ export interface DateTimeRangePreset {
   value: DateTimeRange | (() => DateTimeRange);
 }
 
-export interface DateTimePickerProps {
+export interface DateTimePickerProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   value?: Date;
   defaultValue?: Date;
   onChange?: (date: Date | undefined) => void;
@@ -40,7 +41,8 @@ export interface DateTimePickerProps {
   name?: string;
 }
 
-export interface DateTimeRangePickerProps {
+export interface DateTimeRangePickerProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   value?: DateTimeRange;
   defaultValue?: DateTimeRange;
   onChange?: (range: DateTimeRange | undefined) => void;
@@ -160,6 +162,8 @@ const DateTimePicker = React.forwardRef<HTMLButtonElement, DateTimePickerProps>(
       disabled,
       className,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       name,
     },
     ref
@@ -193,6 +197,8 @@ const DateTimePicker = React.forwardRef<HTMLButtonElement, DateTimePickerProps>(
           <PopoverTrigger
             ref={ref}
             id={id}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
               buttonVariants({ variant: 'outline' }),
@@ -293,6 +299,8 @@ const DateTimeRangePicker = React.forwardRef<
       disabled,
       className,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       fromName,
       toName,
       presets,
@@ -361,6 +369,8 @@ const DateTimeRangePicker = React.forwardRef<
           <PopoverTrigger
             ref={ref}
             id={id}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
               buttonVariants({ variant: 'outline' }),

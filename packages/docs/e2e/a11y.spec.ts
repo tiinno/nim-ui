@@ -422,3 +422,29 @@ test('a FormField message is the description of its input in the accessibility t
     invalid: 'false',
   });
 });
+
+test('a FormField names and describes controls that are not plain inputs', async ({ page }) => {
+  await page.goto('/components/forms/form/');
+
+  const cdp = await page.context().newCDPSession(page);
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  const controls = nodes
+    .filter((node) => ['combobox', 'button'].includes(node.role?.value))
+    .map((node) => ({
+      role: node.role?.value,
+      name: node.name?.value,
+      description: node.description?.value,
+      invalid: node.properties?.find((property) => property.name === 'invalid')?.value.value,
+    }));
+
+  for (const expected of [
+    { role: 'combobox', name: 'Queue', description: 'Choose a queue.', invalid: 'true' },
+    { role: 'combobox', name: 'Owner', description: 'Assign an owner.', invalid: 'true' },
+    { role: 'button', name: 'Due date', description: 'Pick a due date.', invalid: 'true' },
+  ]) {
+    expect(
+      controls,
+      `${expected.name} lost its label, its error or its invalid state on the way to the trigger.`
+    ).toContainEqual(expected);
+  }
+});

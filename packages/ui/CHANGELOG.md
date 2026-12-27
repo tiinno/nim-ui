@@ -23,6 +23,14 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - FormField now sets `aria-invalid` on its control when `error` is given, and
   points the control's `aria-describedby` at the error or helper text. Either
   attribute already on the control is kept.
+- DatePicker, DateRangePicker, TimePicker, DateTimePicker, DateTimeRangePicker,
+  DateFilter, MultiSelect, TagsInput and FileUpload accept `aria-describedby` and
+  `aria-invalid` and pass them to their focusable element. They were dropped
+  before, so a FormField error on these controls never reached a screen reader.
+- Select and Combobox accept `id`, `aria-describedby` and `aria-invalid` and pass
+  them to their trigger, so either one directly inside a FormField is now
+  labelled and described. An `id` or `aria-invalid` on the trigger itself wins; an
+  `aria-describedby` on it is kept with the FormField message added after it.
 
 ## [0.1.1] - 2026-08-09
 

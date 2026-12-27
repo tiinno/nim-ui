@@ -1,6 +1,7 @@
 import * as React from 'react';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { FieldPropsContext, useFieldProps, type FieldProps } from '../lib/field-props';
 import { cn } from '../lib/utils';
 
 /**
@@ -34,7 +35,22 @@ import { cn } from '../lib/utils';
  * </Select>
  */
 
-const Select = SelectPrimitive.Root;
+export type SelectProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Root> & FieldProps;
+
+// Radix's root renders no DOM element, so what FormField passes goes to the trigger.
+const Select = ({
+  id,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
+  ...props
+}: SelectProps) => (
+  <FieldPropsContext.Provider
+    value={{ id, 'aria-describedby': ariaDescribedBy, 'aria-invalid': ariaInvalid }}
+  >
+    <SelectPrimitive.Root {...props} />
+  </FieldPropsContext.Provider>
+);
+Select.displayName = 'Select';
 
 const SelectGroup = SelectPrimitive.Group;
 
@@ -60,6 +76,7 @@ const SelectTrigger = React.forwardRef<
     ref={ref}
     className={cn(selectTriggerVariants(), className)}
     {...props}
+    {...useFieldProps(props)}
   >
     {children}
     <SelectPrimitive.Icon asChild>

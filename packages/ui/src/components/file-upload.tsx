@@ -8,7 +8,8 @@ export interface FileUploadRejection {
   reason: FileUploadRejectReason;
 }
 
-export interface FileUploadProps {
+export interface FileUploadProps
+  extends Pick<React.AriaAttributes, 'aria-describedby' | 'aria-invalid'> {
   value?: File[];
   defaultValue?: File[];
   onChange?: (files: File[]) => void;
@@ -73,6 +74,8 @@ const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
       className,
       dropzoneClassName,
       id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       name,
     },
     ref
@@ -147,6 +150,8 @@ const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
           <input
             ref={ref}
             id={inputId}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
             name={name}
             type="file"
             className="sr-only"

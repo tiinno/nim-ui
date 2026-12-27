@@ -14,6 +14,7 @@ import {
   Button,
 } from '@/components/nim';
 import { FormWithSelect } from '@/components/demos/FormDemo';
+import { FormFieldErrorsDemo } from '@/components/demos/FormFieldErrorsDemo';
 
 The Form component is a lightweight wrapper around the native HTML `<form>` element. It provides consistent styling, spacing, and structure for building forms. It extends all standard form attributes, so you can attach `onSubmit`, `action`, `method`, and any other native form props.
 
@@ -205,6 +206,41 @@ import { Form } from '@nim-ui/components';
     Log In
   </Button>
 </Form>
+```
+  </PreviewCode>
+</ComponentPreview>
+
+## Errors on Select, Combobox and DatePicker
+
+Inside a FormField, these controls take the label and the error the same way an Input does.
+
+<ComponentPreview title="Errors on Select, Combobox and DatePicker">
+  <FormFieldErrorsDemo />
+
+  <PreviewCode>
+```tsx
+<FormField label="Queue" name="queue" error="Choose a queue.">
+  <Select>
+    <SelectTrigger>
+      <SelectValue placeholder="Select a queue" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="new">New</SelectItem>
+      <SelectItem value="review">In review</SelectItem>
+    </SelectContent>
+  </Select>
+</FormField>
+
+<FormField label="Owner" name="owner" error="Assign an owner.">
+  <Combobox>
+    <ComboboxTrigger>Select an owner</ComboboxTrigger>
+    <ComboboxContent>{/* ... */}</ComboboxContent>
+  </Combobox>
+</FormField>
+
+<FormField label="Due date" name="due-date" error="Pick a due date.">
+  <DatePicker />
+</FormField>
 ```
   </PreviewCode>
 </ComponentPreview>
