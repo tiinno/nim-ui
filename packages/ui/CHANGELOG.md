@@ -7,6 +7,17 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **ViewSwitcher is announced as a group of toggle buttons, not as tabs.** The
+  root moved from `role="tablist"` to `role="group"`, and each item is a plain
+  button with `aria-pressed` instead of `role="tab"` with `aria-selected`. The
+  tab roles promised arrow keys and a tabpanel that the component never had.
+  Clicking, Tab, Enter and Space work as before. Update anything that finds
+  items by role or attribute: `getByRole('tab')` becomes `getByRole('button')`,
+  `getByRole('tablist')` becomes `getByRole('group')`, and `[aria-selected]`
+  becomes `[aria-pressed]`.
+
 ### Fixed
 
 - FormField now sets `aria-invalid` on its control when `error` is given, and

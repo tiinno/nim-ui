@@ -13,6 +13,7 @@ import {
   ViewSwitcherActions,
   ViewSwitcherItem,
 } from '@/components/nim';
+import { OrderViewsDemo } from '@/components/demos/ViewSwitcherDemo';
 
 ViewSwitcher lets operators move between saved filters, table views, and work queues without losing the current screen.
 
@@ -43,13 +44,7 @@ import {
       </DataToolbarActions>
     </DataToolbar>
     <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-      <ViewSwitcher aria-label="Order views">
-        <ViewSwitcherItem value="all" selected count={128} meta="All active orders">All orders</ViewSwitcherItem>
-        <ViewSwitcherItem value="review" count={12} meta="Manual approval">Needs review</ViewSwitcherItem>
-        <ViewSwitcherItem value="delayed" count={6} meta="Breached SLA">Delayed</ViewSwitcherItem>
-        <ViewSwitcherItem value="failed" count={3} meta="Payment or sync">Failed</ViewSwitcherItem>
-        <ViewSwitcherItem value="archived" disabled count={0}>Archived</ViewSwitcherItem>
-      </ViewSwitcher>
+      <OrderViewsDemo />
       <ViewSwitcherActions aria-label="Saved view actions">
         <Button variant="outline" size="sm">Save view</Button>
       </ViewSwitcherActions>
@@ -58,21 +53,26 @@ import {
 
   <PreviewCode>
 ```tsx
+const [view, setView] = useState('all');
+
 <ViewSwitcher aria-label="Order views">
   <ViewSwitcherItem
     value="all"
-    selected
+    selected={view === 'all'}
     count={128}
     meta="All active orders"
     onSelect={setView}
   >
     All orders
   </ViewSwitcherItem>
-  <ViewSwitcherItem value="review" count={12} meta="Manual approval" onSelect={setView}>
+  <ViewSwitcherItem
+    value="review"
+    selected={view === 'review'}
+    count={12}
+    meta="Manual approval"
+    onSelect={setView}
+  >
     Needs review
-  </ViewSwitcherItem>
-  <ViewSwitcherItem value="delayed" count={6} meta="Breached SLA" onSelect={setView}>
-    Delayed
   </ViewSwitcherItem>
 </ViewSwitcher>
 ```
@@ -108,12 +108,12 @@ import {
       name: 'density',
       type: "'comfortable' | 'compact'",
       default: "'comfortable'",
-      description: 'Adjusts tab spacing for primary table views or tighter toolbar placement.',
+      description: 'Adjusts item spacing for primary table views or tighter toolbar placement.',
     },
     {
       name: 'aria-label',
       type: 'string',
-      description: 'Provides the accessible tablist name.',
+      description: 'Names the group of views for assistive technology.',
     },
   ]}
 />
@@ -131,7 +131,7 @@ import {
     {
       name: 'selected',
       type: 'boolean',
-      description: 'Marks the active view and sets aria-selected.',
+      description: 'Marks the active view and sets aria-pressed.',
     },
     {
       name: 'count',
@@ -168,6 +168,15 @@ import {
     },
   ]}
 />
+
+## Accessibility
+
+- Renders `role="group"`. Always pass an `aria-label` that says what the views belong to.
+- Each view is a native button. `aria-pressed` is `true` on the selected view and `false` on the others.
+- **Tab** and **Shift+Tab** move between views; **Enter** or **Space** chooses one. Disabled views are skipped.
+- ViewSwitcher renders no panel, so it is not a tab list. When each option owns a panel of content, use [Tabs](/components/layout/tabs/), which adds arrow keys and links each tab to its panel.
+
+Version 0.1.1 and earlier announced `tablist` and `tab` with `aria-selected`. Queries such as `getByRole('tab')` need to become `getByRole('button')`, and selectors on `aria-selected` need `aria-pressed`.
 
 ## Backoffice Guidance
 
