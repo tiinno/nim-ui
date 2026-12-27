@@ -362,6 +362,15 @@ test('ViewSwitcher is exposed as pressed and unpressed buttons, not tabs', async
   `);
 });
 
+test('the ViewSwitcher example shows every view without scrolling', async ({ page }) => {
+  await page.goto(VIEW_SWITCHER_PAGE);
+
+  const hidden = await page
+    .locator('[aria-label="Order views"]')
+    .evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(hidden, `${hidden}px of the example is cut off at desktop width.`).toBe(0);
+});
+
 test('Tab reaches every enabled view, and Enter and Space choose it', async ({ page }) => {
   await page.goto(VIEW_SWITCHER_PAGE);
 
