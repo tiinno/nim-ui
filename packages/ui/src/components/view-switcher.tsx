@@ -64,16 +64,21 @@ const ViewSwitcherContext = React.createContext<ViewSwitcherContextValue>({
 });
 
 export interface ViewSwitcherProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Adjusts tab spacing for primary saved views or tighter toolbar placement. */
+  /** Adjusts item spacing for primary saved views or tighter toolbar placement. */
   density?: ViewSwitcherDensity;
 }
 
+/**
+ * A named group of toggle buttons, one per saved view. Deliberately not a tab
+ * list: that role promises arrow keys and a tabpanel, and this renders neither
+ * (NIMUI-105). Use Tabs when each option owns a panel.
+ */
 const ViewSwitcher = React.forwardRef<HTMLDivElement, ViewSwitcherProps>(
   ({ className, density = 'comfortable', ...props }, ref) => (
     <ViewSwitcherContext.Provider value={{ density: density ?? 'comfortable' }}>
       <div
         ref={ref}
-        role="tablist"
+        role="group"
         className={cn(viewSwitcherVariants(), className)}
         {...props}
       />
@@ -113,8 +118,7 @@ const ViewSwitcherItem = React.forwardRef<HTMLButtonElement, ViewSwitcherItemPro
       <button
         ref={ref}
         type={type}
-        role="tab"
-        aria-selected={selected}
+        aria-pressed={selected}
         data-state={selected ? 'active' : 'inactive'}
         className={cn(viewSwitcherItemVariants({ selected, density }), className)}
         onClick={(event) => {

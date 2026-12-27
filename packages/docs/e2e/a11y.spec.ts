@@ -42,6 +42,7 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 
 const DOT_PAGE = '/components/data-display/dot/';
 const SKELETON_PAGE = '/components/feedback/skeleton/';
+const VIEW_SWITCHER_PAGE = '/components/navigation/view-switcher/';
 
 /**
  * Wait until React has attached to a node.
@@ -338,4 +339,56 @@ test('the live region survives the transition as the same node, and never takes 
     'The two SkeletonGroup demos no longer differ in their post-load region text. That pair is ' +
       'what documents `loadedLabel`, and it is the scenario NIMUI-47 has to compare by ear.'
   ).toEqual(['', 'Operator loaded']);
+});
+
+// ---------------------------------------------------------------------------
+// ViewSwitcher — the keys that work are the keys its role promises (NIMUI-105)
+// ---------------------------------------------------------------------------
+
+test('ViewSwitcher is exposed as pressed and unpressed buttons, not tabs', async ({ page }) => {
+  await page.goto(VIEW_SWITCHER_PAGE);
+
+  await expect(
+    page.locator('[aria-label="Order views"]'),
+    'The accessibility tree announces something other than a group of toggle buttons. A tab role ' +
+      'promises arrow keys and a tabpanel, and this component has neither.'
+  ).toMatchAriaSnapshot(`
+    - group "Order views":
+      - button /All orders/ [pressed]
+      - button /Needs review/
+      - button /Delayed/
+      - button /Failed/
+      - button /Archived/ [disabled]
+  `);
+});
+
+test('Tab reaches every enabled view, and Enter and Space choose it', async ({ page }) => {
+  await page.goto(VIEW_SWITCHER_PAGE);
+
+  const views = page.locator('[aria-label="Order views"]');
+  const view = (name: RegExp) => views.getByRole('button', { name });
+  const pressed = views.locator('[aria-pressed="true"]');
+
+  await waitForHydration(views.locator('button').first());
+  await view(/All orders/).focus();
+
+  await page.keyboard.press('Tab');
+  await expect(view(/Needs review/)).toBeFocused();
+  await expect(pressed, 'Moving focus alone must not switch the view.').toHaveText(/All orders/);
+
+  await page.keyboard.press('Enter');
+  await expect(pressed, 'Enter did not move the selection to the focused view.').toHaveText(/Needs review/);
+  await expect(view(/Needs review/), 'Choosing a view moved focus off it.').toBeFocused();
+
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  await expect(pressed, 'Space did not move the selection to the focused view.').toHaveText(/Delayed/);
+
+  await page.keyboard.press('Tab');
+  await expect(view(/Failed/)).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(
+    views.locator(':focus'),
+    'Focus did not leave after the last enabled view, so the disabled one took a tab stop.'
+  ).toHaveCount(0);
 });

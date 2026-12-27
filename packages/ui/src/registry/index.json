@@ -2013,11 +2013,11 @@
     {
       "name": "ViewSwitcher",
       "category": "navigation",
-      "description": "A saved-view and operational-queue switcher for backoffice tables and dashboards",
+      "description": "A saved-view and operational-queue switcher for backoffice tables and dashboards, built as a group of toggle buttons",
       "keywords": [
         "views",
         "queues",
-        "tabs",
+        "toggle",
         "filters",
         "backoffice"
       ],

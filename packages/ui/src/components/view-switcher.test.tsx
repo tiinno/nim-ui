@@ -10,7 +10,7 @@ import {
 } from './view-switcher';
 
 describe('ViewSwitcher', () => {
-  it('renders saved views with tab semantics, selected state, counts, and metadata', () => {
+  it('renders saved views as a named group of toggle buttons with counts and metadata', () => {
     render(
       <ViewSwitcher aria-label="Order views">
         <ViewSwitcherItem value="all" selected count={128} meta="All active orders">
@@ -22,17 +22,60 @@ describe('ViewSwitcher', () => {
       </ViewSwitcher>
     );
 
-    expect(screen.getByRole('tablist', { name: 'Order views' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /All orders/ })).toHaveAttribute(
-      'aria-selected',
+    expect(screen.getByRole('group', { name: 'Order views' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /All orders/ })).toHaveAttribute(
+      'aria-pressed',
       'true'
     );
-    expect(screen.getByRole('tab', { name: /Needs review/ })).toHaveAttribute(
-      'aria-selected',
+    expect(screen.getByRole('button', { name: /Needs review/ })).toHaveAttribute(
+      'aria-pressed',
       'false'
     );
     expect(screen.getByText('128')).toBeInTheDocument();
     expect(screen.getByText('Manual approval needed')).toBeInTheDocument();
+  });
+
+  it('announces no tab semantics, which would promise arrow keys and a tabpanel (NIMUI-105)', () => {
+    const { container } = render(
+      <ViewSwitcher aria-label="Order views">
+        <ViewSwitcherItem value="all" selected>
+          All orders
+        </ViewSwitcherItem>
+      </ViewSwitcher>
+    );
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(container.querySelector('[aria-selected]')).toBeNull();
+  });
+
+  it('gives every enabled view its own tab stop and activates it with Enter or Space', async () => {
+    const handleSelect = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ViewSwitcher aria-label="Order views">
+        <ViewSwitcherItem value="all" selected onSelect={handleSelect}>
+          All orders
+        </ViewSwitcherItem>
+        <ViewSwitcherItem value="archived" disabled onSelect={handleSelect}>
+          Archived
+        </ViewSwitcherItem>
+        <ViewSwitcherItem value="review" onSelect={handleSelect}>
+          Needs review
+        </ViewSwitcherItem>
+      </ViewSwitcher>
+    );
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'All orders' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Needs review' })).toHaveFocus();
+    expect(handleSelect).not.toHaveBeenCalled();
+
+    await user.keyboard('{Enter}');
+    await user.keyboard(' ');
+    expect(handleSelect.mock.calls).toEqual([['review'], ['review']]);
   });
 
   it('calls onSelect with the selected view value', async () => {
@@ -47,7 +90,7 @@ describe('ViewSwitcher', () => {
       </ViewSwitcher>
     );
 
-    await user.click(screen.getByRole('tab', { name: 'Failed payments' }));
+    await user.click(screen.getByRole('button', { name: 'Failed payments' }));
 
     expect(handleSelect).toHaveBeenCalledWith('failed');
   });
@@ -64,15 +107,15 @@ describe('ViewSwitcher', () => {
       </ViewSwitcher>
     );
 
-    expect(screen.getByRole('tab', { name: 'Archived' })).toBeDisabled();
-    await user.click(screen.getByRole('tab', { name: 'Archived' }));
+    expect(screen.getByRole('button', { name: 'Archived' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Archived' }));
     expect(handleSelect).not.toHaveBeenCalled();
   });
 
   it('allows explicit label, meta, count, actions, compact density, and custom classes', () => {
     render(
       <div className="flex gap-2">
-        <ViewSwitcher density="compact" className="custom-switcher">
+        <ViewSwitcher density="compact" className="custom-switcher" aria-label="Queues">
           <ViewSwitcherItem value="delayed">
             <ViewSwitcherLabel>Delayed</ViewSwitcherLabel>
             <ViewSwitcherMeta>Breached SLA</ViewSwitcherMeta>
@@ -85,12 +128,12 @@ describe('ViewSwitcher', () => {
       </div>
     );
 
-    expect(screen.getByRole('tablist')).toHaveClass('custom-switcher');
-    const compactTab = screen.getByRole('tab', { name: /Delayed/ });
-    expect(compactTab).toHaveClass('text-xs');
+    expect(screen.getByRole('group', { name: 'Queues' })).toHaveClass('custom-switcher');
+    const compactItem = screen.getByRole('button', { name: /Delayed/ });
+    expect(compactItem).toHaveClass('text-xs');
     // The base must not also emit `text-sm`, or the density prop's font size
     // would be decided by CSS emission order instead of by the variant.
-    expect(compactTab).not.toHaveClass('text-sm');
+    expect(compactItem).not.toHaveClass('text-sm');
     expect(screen.getByText('Breached SLA')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'View actions' })).toBeInTheDocument();
   });
@@ -109,9 +152,9 @@ describe('ViewSwitcher', () => {
     );
     const { container: defaulted } = render(<ViewSwitcher aria-label="Density check" />);
 
-    const comfortableClass = comfortable.querySelector('[role="tablist"]')?.className;
-    const compactClass = compact.querySelector('[role="tablist"]')?.className;
-    const defaultClass = defaulted.querySelector('[role="tablist"]')?.className;
+    const comfortableClass = comfortable.querySelector('[role="group"]')?.className;
+    const compactClass = compact.querySelector('[role="group"]')?.className;
+    const defaultClass = defaulted.querySelector('[role="group"]')?.className;
 
     expect(comfortableClass).toBe(
       'flex min-w-0 gap-1 overflow-x-auto rounded-md border border-neutral-200 bg-neutral-50 p-1 dark:border-neutral-800 dark:bg-neutral-900/60'
@@ -120,7 +163,7 @@ describe('ViewSwitcher', () => {
     expect(defaultClass).toBe(comfortableClass);
   });
 
-  it('gives every tab the steel focus pair', () => {
+  it('gives every view the steel focus pair', () => {
     render(
       <ViewSwitcher>
         <ViewSwitcherItem value="open" selected>
@@ -132,12 +175,12 @@ describe('ViewSwitcher', () => {
       </ViewSwitcher>
     );
 
-    // NIMUI-55. Selected and unselected tabs share the base string, so both get
+    // NIMUI-55. Selected and unselected views share the base string, so both get
     // the contract's pair; the neutral ring they shipped with measured 2.48:1
     // against this component's own 50 strip.
-    for (const tab of screen.getAllByRole('tab')) {
-      expect(tab).toHaveClass('focus-visible:outline-primary-500');
-      expect(tab).toHaveClass('dark:focus-visible:outline-primary-400');
+    for (const item of screen.getAllByRole('button')) {
+      expect(item).toHaveClass('focus-visible:outline-primary-500');
+      expect(item).toHaveClass('dark:focus-visible:outline-primary-400');
     }
   });
 });
