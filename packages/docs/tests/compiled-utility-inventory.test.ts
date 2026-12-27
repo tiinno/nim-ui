@@ -185,7 +185,6 @@ const KNOWN_UNUSED = [
   // used to show a block of `--spacing-*` declarations that do not exist, and
   // replacing it with the Tailwind classes it actually documents turned both
   // into real users. Exactly the departure this guard exists to force.
-  'g~ap-12',
   'g~ap-16',
   'm~d:p-8',
   'l~g:p-12',
