@@ -338,6 +338,103 @@ describe('FormField', () => {
     });
   });
 
+  describe('Error and helper text association', () => {
+    it('marks the control invalid and describes it with the error', () => {
+      render(
+        <FormField label="Email" name="email" error="Invalid email">
+          <Input />
+        </FormField>
+      );
+
+      const input = screen.getByLabelText('Email');
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAccessibleDescription('Invalid email');
+    });
+
+    it('describes the control with the helper text without marking it invalid', () => {
+      render(
+        <FormField label="Password" name="password" helperText="At least 8 characters">
+          <Input />
+        </FormField>
+      );
+
+      const input = screen.getByLabelText('Password');
+      expect(input).toHaveAccessibleDescription('At least 8 characters');
+      expect(input).not.toHaveAttribute('aria-invalid');
+    });
+
+    it('describes the control with the error alone when both are given', () => {
+      render(
+        <FormField label="Email" name="email" helperText="Work address" error="Invalid email">
+          <Input />
+        </FormField>
+      );
+
+      expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Invalid email');
+    });
+
+    it('adds neither attribute when there is no message', () => {
+      render(
+        <FormField label="Email" name="email">
+          <Input />
+        </FormField>
+      );
+
+      const input = screen.getByLabelText('Email');
+      expect(input).not.toHaveAttribute('aria-describedby');
+      expect(input).not.toHaveAttribute('aria-invalid');
+    });
+
+    it.each([
+      ['error', { error: 'Invalid email' }, 'Work address only Invalid email'],
+      ['helper text', { helperText: 'We never share it' }, 'Work address only We never share it'],
+      ['no message', {}, 'Work address only'],
+    ])('keeps an aria-describedby already on the control with %s', (_, message, description) => {
+      render(
+        <>
+          <p id="own-note">Work address only</p>
+          <FormField label="Email" name="email" {...message}>
+            <Input aria-describedby="own-note" />
+          </FormField>
+        </>
+      );
+
+      expect(screen.getByLabelText('Email')).toHaveAccessibleDescription(description);
+    });
+
+    it('keeps an aria-invalid already on the control', () => {
+      render(
+        <>
+          <FormField label="Email" name="email" error="Invalid email">
+            <Input aria-invalid={false} />
+          </FormField>
+          <FormField label="Phone" name="phone">
+            <Input aria-invalid="true" />
+          </FormField>
+        </>
+      );
+
+      expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'false');
+      expect(screen.getByLabelText('Phone')).toHaveAttribute('aria-invalid', 'true');
+    });
+
+    it('describes each control with its own error when two fields share a name', () => {
+      render(
+        <>
+          <FormField label="Billing email" name="email" error="Billing email is required">
+            <Input id="billing-email" />
+          </FormField>
+          <FormField label="Shipping email" name="email" error="Shipping email is required">
+            <Input id="shipping-email" />
+          </FormField>
+        </>
+      );
+
+      expect(screen.getByLabelText('Billing email')).toHaveAccessibleDescription('Billing email is required');
+      expect(screen.getByLabelText('Shipping email')).toHaveAccessibleDescription('Shipping email is required');
+    });
+  });
+
   describe('Dark Mode', () => {
     it('applies dark mode label styles', () => {
       render(

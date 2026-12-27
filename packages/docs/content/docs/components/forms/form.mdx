@@ -458,7 +458,7 @@ The Form component follows accessibility best practices:
 - Supports native form validation attributes on child inputs
 - Works with screen readers by maintaining proper form landmark semantics
 - All child form elements should include associated labels (see [FormField](/components/forms/form-field/))
-- Error messages are announced to screen readers via `aria-live` regions
+- A [FormField](/components/forms/form-field/) error marks its control invalid and describes it via `aria-describedby`, so screen readers report it when focus reaches the field. Form adds no live region of its own
 
 ## Related Components
 
