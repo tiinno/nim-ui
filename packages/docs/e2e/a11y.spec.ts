@@ -402,6 +402,43 @@ test('Tab reaches every enabled view, and Enter and Space choose it', async ({ p
   ).toHaveCount(0);
 });
 
+for (const how of ['focused with Tab', 'clicked'] as const) {
+  test(`a clipped ViewSwitcher view is fully shown when ${how}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(VIEW_SWITCHER_PAGE);
+
+    const bar = page.locator('[aria-label="Order views"]');
+    const delayed = bar.getByRole('button', { name: /Delayed/ });
+    // Space left between the view and the nearer edge of the bar; negative is clipped.
+    const room = () =>
+      delayed.evaluate((el) => {
+        const view = el.getBoundingClientRect();
+        const box = el.parentElement!.getBoundingClientRect();
+        return Math.min(view.left - box.left, box.right - view.right);
+      });
+
+    await waitForHydration(bar.locator('button').first());
+    await bar.scrollIntoViewIfNeeded();
+    expect(await room(), 'The view is not clipped at this width, so this test proves nothing.').toBeLessThan(0);
+    const pageScroll = await page.evaluate(() => window.scrollY);
+
+    if (how === 'clicked') {
+      // By coordinates: locator.click() would scroll the view into place itself.
+      const { x, y, height } = (await delayed.boundingBox())!;
+      await page.mouse.click(x + 12, y + height / 2);
+      await expect(delayed).toHaveAttribute('aria-pressed', 'true');
+    } else {
+      await bar.getByRole('button', { name: /Needs review/ }).focus();
+      await page.keyboard.press('Tab');
+      await expect(delayed).toBeFocused();
+    }
+
+    // 2px is the focus outline, which the bar clips along with the view.
+    await expect.poll(room, 'The view or its focus outline is still cut off.').toBeGreaterThanOrEqual(2);
+    expect(await page.evaluate(() => window.scrollY), 'The page moved, not just the bar.').toBe(pageScroll);
+  });
+}
+
 // ---------------------------------------------------------------------------
 // FormField — the message reaches the control, not just the page
 // ---------------------------------------------------------------------------

@@ -24,6 +24,8 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A ViewSwitcher view that is cut off at the edge of a scrolling bar is scrolled
+  fully into it when it is chosen or reached by keyboard. It used to stay clipped.
 - FormField now sets `aria-invalid` on its control when `error` is given, and
   points the control's `aria-describedby` at the error or helper text. Either
   attribute already on the control is kept.
