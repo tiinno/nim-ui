@@ -451,6 +451,7 @@ Skip `value` / `onChange` and pass `defaultValue` to let the component manage it
 - Trigger is a button — fully keyboard-focusable with the same focus ring as other nim-ui controls
 - Popover manages focus: opens to the calendar grid, returns focus to the trigger on close
 - Pass an `id` and wire it to a `<label htmlFor>` (or use `FormField`) to announce the field to screen readers. `FormField` also passes `aria-describedby` and `aria-invalid`, which go to the trigger
+- With a label, the label is the trigger's name and the selected date or the placeholder is its description, before any `aria-describedby` of its own. Without one, the date or placeholder is the name
 - Calendar inherits the full keyboard support documented in [Calendar](/components/forms/calendar/)
 - Hidden input (`name` prop) ensures the date is submitted natively without losing semantic meaning
 

@@ -27,6 +27,22 @@ import { TimePicker } from '@nim-ui/components';
   </PreviewCode>
 </ComponentPreview>
 
+## With a Label
+
+<ComponentPreview title="Labelled Time Picker">
+  <div className="grid w-64 gap-2">
+    <label htmlFor="shift-start" className="text-sm font-medium">Shift start</label>
+    <TimePicker id="shift-start" defaultValue="09:00" />
+  </div>
+
+  <PreviewCode>
+```tsx
+<label htmlFor="shift-start">Shift start</label>
+<TimePicker id="shift-start" defaultValue="09:00" />
+```
+  </PreviewCode>
+</ComponentPreview>
+
 ## 12 Hour Labels
 
 ```tsx
@@ -52,5 +68,5 @@ import { TimePicker } from '@nim-ui/components';
 
 ## Accessibility
 
-- An associated label, from a FormField or a `<label htmlFor>` matching `id`, names the trigger
+- An associated label, from a FormField or a `<label htmlFor>` matching `id`, names the trigger. The selected time or the placeholder is then its description, before any `aria-describedby` of its own
 - Without one, the name is "Choose time" followed by the selected time or the placeholder

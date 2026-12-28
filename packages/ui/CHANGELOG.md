@@ -47,6 +47,11 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   thumbs add their own end, such as "Price Minimum value". `aria-labelledby` wins over
   `aria-label`, and either wins over a FormField label. Neither attribute is on the
   root any more, so a selector such as `[aria-label="Volume"]` now matches the thumb.
+- A labelled DatePicker, DateRangePicker, TimePicker, DateTimePicker,
+  DateTimeRangePicker or DateFilter now has its current value or placeholder in its
+  accessible description, before any error or helper text. The label replaced it in
+  the name, so a TimePicker set to 17:00 was announced as only "Cutoff time". An
+  exact match on such a trigger's description needs the value added.
 
 ## [0.1.1] - 2026-08-09
 

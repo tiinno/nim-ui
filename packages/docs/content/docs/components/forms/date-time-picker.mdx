@@ -108,3 +108,8 @@ Display Thai Buddhist Era dates without changing the submitted value. The compon
     { name: 'name', type: 'string', description: 'Hidden input name for ISO form submission' },
   ]}
 />
+
+## Accessibility
+
+- An associated label, from a FormField or a `<label htmlFor>` matching `id`, names the trigger. The selected date and time or the placeholder is then its description, before any `aria-describedby` of its own
+- Without a label, the selected date and time or the placeholder is the name

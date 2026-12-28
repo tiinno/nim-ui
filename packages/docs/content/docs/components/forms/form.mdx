@@ -238,12 +238,16 @@ Inside a FormField, these controls take the label and the error the same way an 
   </Combobox>
 </FormField>
 
+<FormField label="Teams" name="teams" error="Pick one team.">
+  <MultiSelect options={teams} defaultValue={['support', 'billing']} />
+</FormField>
+
 <FormField label="Due date" name="due-date" error="Pick a due date.">
   <DatePicker />
 </FormField>
 
-<FormField label="Cutoff time" name="cutoff" error="Pick a cutoff time.">
-  <TimePicker />
+<FormField label="Cutoff time" name="cutoff" error="Choose a time before 16:00.">
+  <TimePicker defaultValue="17:00" />
 </FormField>
 
 <FormField label="Price" name="price" error="Narrow the price range.">

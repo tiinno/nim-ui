@@ -409,6 +409,8 @@ The FormField component ensures proper accessibility for form controls:
 
 These attributes are passed as props to the direct child, so the child has to forward them to its focusable element. Native elements and the kit's Input, Textarea, NumberInput, PasswordInput, Checkbox, Switch, Select, Combobox, MultiSelect, TagsInput, FileUpload, DateFilter, Slider, QuantitySelector, and date and time pickers do. Select and Combobox render no element of their own and pass them on to their trigger. Inside a FormField, put a custom `id` on Select or Combobox rather than on the trigger, or the label loses its target.
 
+The label replaces the button text as the name of a date or time picker, including DateFilter, so the picker adds its current value or placeholder to its description, before the FormField message. A cutoff field set to 17:00 with an error is named "Cutoff time" and described as "17:00 Choose a time before 16:00." Select, Combobox and MultiSelect have the combobox role and expose their text as the value instead.
+
 Slider and QuantitySelector keep the `id` on their wrapper and copy the error and invalid state to each thumb or to the number input, which also takes its name from the label. On a range slider the names are the label plus "Minimum value" and "Maximum value". Clicking the label does not move focus into these two.
 
 A custom control needs to accept `id`, `aria-describedby` and `aria-invalid` and pass them to its focusable element.
