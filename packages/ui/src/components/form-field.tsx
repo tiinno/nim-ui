@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { FieldLabelContext } from '../lib/field-props';
 import { cn } from '../lib/utils';
 
 /**
@@ -49,6 +50,8 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
       : undefined) ?? name;
     // Generated rather than derived from `name`: two forms on one page often share field names.
     const messageId = React.useId();
+    const labelId = React.useId();
+    const labelContext = React.useMemo(() => ({ id: fieldId, labelId }), [fieldId, labelId]);
 
     return (
     <div
@@ -57,23 +60,26 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
       {...props}
     >
       <label
+        id={labelId}
         htmlFor={fieldId}
         className="block text-sm font-medium text-neutral-900 dark:text-neutral-100"
       >
         {label}
         {required && <span className="text-error-600 ml-1">*</span>}
       </label>
-      {React.Children.map(children, (child) => {
-        if (!React.isValidElement<Record<string, unknown>>(child)) return child;
-        return React.cloneElement(child, {
-          id: child.props.id ?? name,
-          'aria-describedby':
-            [child.props['aria-describedby'], (error || helperText) && messageId]
-              .filter(Boolean)
-              .join(' ') || undefined,
-          'aria-invalid': child.props['aria-invalid'] ?? (error ? true : undefined),
-        });
-      })}
+      <FieldLabelContext.Provider value={labelContext}>
+        {React.Children.map(children, (child) => {
+          if (!React.isValidElement<Record<string, unknown>>(child)) return child;
+          return React.cloneElement(child, {
+            id: child.props.id ?? name,
+            'aria-describedby':
+              [child.props['aria-describedby'], (error || helperText) && messageId]
+                .filter(Boolean)
+                .join(' ') || undefined,
+            'aria-invalid': child.props['aria-invalid'] ?? (error ? true : undefined),
+          });
+        })}
+      </FieldLabelContext.Provider>
       {helperText && !error && (
         <p id={messageId} className="text-sm text-neutral-600 dark:text-neutral-400">
           {helperText}

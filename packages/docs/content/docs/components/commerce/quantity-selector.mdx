@@ -117,6 +117,16 @@ Three size options match the sizing conventions of other form components.
       type: 'string',
       description: 'Additional CSS classes to apply',
     },
+    {
+      name: 'aria-describedby',
+      type: 'string',
+      description: 'Id of the text that describes the control. Also applied to the number input. FormField sets it',
+    },
+    {
+      name: 'aria-invalid',
+      type: "boolean | 'true' | 'false' | 'grammar' | 'spelling'",
+      description: 'Marks the control invalid for assistive technology. Also applied to the number input. FormField sets it when it has an error',
+    },
   ]}
 />
 
@@ -206,6 +216,11 @@ function BulkOrderRow({ product }: { product: Product }) {
   );
 }
 ```
+
+## Accessibility
+
+- The number input is named "Quantity". As the direct child of a FormField, it takes its name from the field label and carries the field's error and invalid state
+- The buttons are named "Decrease quantity" and "Increase quantity"
 
 ## Related Components
 

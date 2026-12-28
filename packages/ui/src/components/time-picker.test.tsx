@@ -9,7 +9,7 @@ describe('TimePicker', () => {
 
     expect(trigger).toHaveClass('justify-center', 'text-center');
     expect(container.querySelector('svg')).toHaveClass('shrink-0');
-    expect(trigger.querySelector('span')).toHaveClass('min-w-0', 'truncate');
+    expect(screen.getByText('17:00')).toHaveClass('min-w-0', 'truncate');
   });
 
   it('renders placeholder and opens time options', async () => {
@@ -33,6 +33,15 @@ describe('TimePicker', () => {
     await user.click(screen.getByRole('option', { name: '09:00' }));
 
     expect(handleChange).toHaveBeenCalledWith('09:00');
+  });
+
+  it('is named by its purpose and current value when no label is associated', () => {
+    const { rerender } = render(<TimePicker />);
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAccessibleName('Choose time Pick a time');
+
+    rerender(<TimePicker value="09:00" />);
+    expect(trigger).toHaveAccessibleName('Choose time 09:00');
   });
 
   it('supports hidden form input', () => {

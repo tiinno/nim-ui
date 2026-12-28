@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   Combobox,
   ComboboxContent,
@@ -10,14 +11,19 @@ import {
   ComboboxTrigger,
   DatePicker,
   FormField,
+  QuantitySelector,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Slider,
+  TimePicker,
 } from '@/components/nim';
 
 export function FormFieldErrorsDemo() {
+  const [seats, setSeats] = useState(5);
+
   return (
     <div className="grid w-80 gap-4">
       <FormField label="Queue" name="error-queue" error="Choose a queue.">
@@ -46,6 +52,15 @@ export function FormFieldErrorsDemo() {
       </FormField>
       <FormField label="Due date" name="error-due-date" error="Pick a due date.">
         <DatePicker />
+      </FormField>
+      <FormField label="Cutoff time" name="error-cutoff" error="Pick a cutoff time.">
+        <TimePicker />
+      </FormField>
+      <FormField label="Price" name="error-price" error="Narrow the price range.">
+        <Slider defaultValue={[20, 80]} />
+      </FormField>
+      <FormField label="Seats" name="error-seats" error="Only 3 seats are left.">
+        <QuantitySelector value={seats} onChange={setSeats} />
       </FormField>
     </div>
   );

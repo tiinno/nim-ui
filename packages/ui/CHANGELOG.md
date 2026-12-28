@@ -17,6 +17,10 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   items by role or attribute: `getByRole('tab')` becomes `getByRole('button')`,
   `getByRole('tablist')` becomes `getByRole('group')`, and `[aria-selected]`
   becomes `[aria-pressed]`.
+- **An unlabelled TimePicker is named "Choose time" plus its value**, such as
+  "Choose time 09:00", instead of only "Choose time". The phrase is now visually
+  hidden text in the trigger rather than an `aria-label`. An exact match such as
+  `getByLabelText('Choose time')` needs `getByRole('button', { name: /choose time/i })`.
 
 ### Fixed
 
@@ -31,6 +35,11 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   them to their trigger, so either one directly inside a FormField is now
   labelled and described. An `id` or `aria-invalid` on the trigger itself wins; an
   `aria-describedby` on it is kept with the FormField message added after it.
+- An associated label now names the TimePicker trigger. The fixed `aria-label`
+  overrode it, so two time fields in one form sounded identical.
+- Slider and QuantitySelector inside a FormField pass its label, error and invalid
+  state to their thumbs and number input. `id`, `aria-describedby` and
+  `aria-invalid` also stay on the wrapper, so selectors on it still match.
 
 ## [0.1.1] - 2026-08-09
 

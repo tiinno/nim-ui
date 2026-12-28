@@ -1,6 +1,7 @@
 import * as React from 'react';
 import * as SliderPrimitive from '@radix-ui/react-slider';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { useFieldLabelId } from '../lib/field-props';
 import { cn } from '../lib/utils';
 
 /**
@@ -67,6 +68,8 @@ const Slider = React.forwardRef<
   SliderProps
 >(({ className, size, defaultValue, value, ...props }, ref) => {
   const currentValue = value ?? defaultValue ?? [0];
+  const labelId = useFieldLabelId(props.id);
+  const thumbId = React.useId();
   return (
     <SliderPrimitive.Root
       ref={ref}
@@ -84,6 +87,7 @@ const Slider = React.forwardRef<
       {currentValue.map((_, i) => (
         <SliderPrimitive.Thumb
           key={i}
+          id={`${thumbId}-${i}`}
           className={cn(sliderThumbVariants({ size }))}
           aria-label={
             currentValue.length > 1
@@ -92,6 +96,12 @@ const Slider = React.forwardRef<
                 : 'Maximum value'
               : 'Value'
           }
+          // A range thumb also references itself, which appends its own aria-label to the field's.
+          aria-labelledby={
+            labelId && currentValue.length > 1 ? `${labelId} ${thumbId}-${i}` : labelId
+          }
+          aria-describedby={props['aria-describedby']}
+          aria-invalid={props['aria-invalid']}
         />
       ))}
     </SliderPrimitive.Root>

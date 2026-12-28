@@ -141,6 +141,16 @@ return (
       default: 'false',
       description: 'Disable the slider',
     },
+    {
+      name: 'aria-describedby',
+      type: 'string',
+      description: 'Id of the text that describes the control. Also applied to every thumb. FormField sets it',
+    },
+    {
+      name: 'aria-invalid',
+      type: "boolean | 'true' | 'false' | 'grammar' | 'spelling'",
+      description: 'Marks the control invalid for assistive technology. Also applied to every thumb. FormField sets it when it has an error',
+    },
   ]}
 />
 
@@ -148,6 +158,7 @@ return (
 
 - Thumbs have `role="slider"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`
 - Range sliders label thumbs as "Minimum value" and "Maximum value" by default
+- As the direct child of a FormField, each thumb takes its name from the field label and carries the field's error and invalid state. Range thumbs add their own label after it, for example "Price Minimum value"
 - Override with the standard `aria-label` prop on the root when you need a custom label like "Volume"
 - Full keyboard support: Arrow keys, Page Up/Down, Home/End
 - No motion to reduce: the thumb tracks the pointer directly and its only transition is a colour crossfade, so there is nothing for `prefers-reduced-motion` to switch off
