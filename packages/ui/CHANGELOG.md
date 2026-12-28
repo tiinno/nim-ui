@@ -7,6 +7,17 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
+A minor bump because accessible roles, names and descriptions changed. No prop was
+removed or renamed. Tests and selectors that match on them may need the updates below.
+
+### Added
+
+- New entry point `@nim-ui/components/styles/isolated`: opt-in styles for Button,
+  Card, Text and Separator that apply only inside `[data-nim-ui]`, without resets or
+  global token names. For trying the kit in an app that has its own global CSS.
+
 ### Changed
 
 - **ViewSwitcher is announced as a group of toggle buttons, not as tabs.** The
