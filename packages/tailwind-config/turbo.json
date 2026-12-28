@@ -1,0 +1,26 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  // The stylesheets `src/token-parity.test.js` reads outside this package. Both
+  // tasks run the same suite, so keep the lists identical.
+  "tasks": {
+    "test": {
+      "dependsOn": ["build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/ui/src/tokens.css",
+        "$TURBO_ROOT$/packages/ui/src/styles.css",
+        "$TURBO_ROOT$/packages/docs/app/global.css"
+      ]
+    },
+    "test:run": {
+      "dependsOn": ["build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/ui/src/tokens.css",
+        "$TURBO_ROOT$/packages/ui/src/styles.css",
+        "$TURBO_ROOT$/packages/docs/app/global.css"
+      ]
+    }
+  }
+}
