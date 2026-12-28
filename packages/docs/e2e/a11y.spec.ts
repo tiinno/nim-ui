@@ -464,6 +464,14 @@ test('a FormField names and describes controls that are not plain inputs', async
   }
 });
 
+test('an aria-label on a Slider names its thumbs', async ({ page }) => {
+  await page.goto('/components/forms/slider/');
+
+  for (const name of ['Volume', 'Price Minimum value', 'Price Maximum value']) {
+    await expect(page.getByRole('slider', { name, exact: true })).toBeVisible();
+  }
+});
+
 test('a TimePicker with no label is named by its purpose and value', async ({ page }) => {
   await page.goto('/components/forms/time-picker/');
 

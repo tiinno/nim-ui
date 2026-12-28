@@ -142,6 +142,25 @@ describe('Slider and QuantitySelector labelling', () => {
     expect(screen.getByRole(role)).toHaveAccessibleName('Field');
   });
 
+  it.each([
+    ['aria-label', <Slider aria-label="Budget" defaultValue={[20, 80]} />],
+    ['aria-labelledby', <Slider aria-labelledby="budget-label" defaultValue={[20, 80]} />],
+  ])("a Slider's own %s wins over the field label", (_, slider) => {
+    render(
+      <>
+        <span id="budget-label">Budget</span>
+        <FormField label="Price" name="price" error="Too wide">
+          {slider}
+        </FormField>
+      </>
+    );
+
+    const [min, max] = screen.getAllByRole('slider');
+    expect(min).toHaveAccessibleName('Budget Minimum value');
+    expect(max).toHaveAccessibleName('Budget Maximum value');
+    expect(min).toHaveAccessibleDescription('Too wide');
+  });
+
   it('leaves controls that are not the direct child with their own names', () => {
     render(
       <FormField label="Field" name="field">
