@@ -12,8 +12,7 @@
         "$TURBO_ROOT$/packages/docs/app/[(]home[)]/page.tsx",
         "$TURBO_ROOT$/llms.txt",
         "$TURBO_ROOT$/README.md",
-        "$TURBO_ROOT$/CLAUDE.md",
-        "$TURBO_ROOT$/tsconfig.json"
+        "$TURBO_ROOT$/CLAUDE.md"
       ]
     },
     "test:run": {
@@ -24,8 +23,7 @@
         "$TURBO_ROOT$/packages/docs/app/[(]home[)]/page.tsx",
         "$TURBO_ROOT$/llms.txt",
         "$TURBO_ROOT$/README.md",
-        "$TURBO_ROOT$/CLAUDE.md",
-        "$TURBO_ROOT$/tsconfig.json"
+        "$TURBO_ROOT$/CLAUDE.md"
       ]
     },
     "test:coverage": {
@@ -36,8 +34,7 @@
         "$TURBO_ROOT$/packages/docs/app/[(]home[)]/page.tsx",
         "$TURBO_ROOT$/llms.txt",
         "$TURBO_ROOT$/README.md",
-        "$TURBO_ROOT$/CLAUDE.md",
-        "$TURBO_ROOT$/tsconfig.json"
+        "$TURBO_ROOT$/CLAUDE.md"
       ]
     }
   }
