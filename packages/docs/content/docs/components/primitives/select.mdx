@@ -31,7 +31,7 @@ import {
   <PreviewCode>
 ```tsx
 <Select>
-  <SelectTrigger className="w-[200px]">
+  <SelectTrigger aria-label="Fruit" className="w-[200px]">
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
@@ -54,7 +54,7 @@ import {
   <PreviewCode>
 ```tsx
 <Select>
-  <SelectTrigger className="w-[240px]">
+  <SelectTrigger aria-label="Timezone" className="w-[240px]">
     <SelectValue placeholder="Select a timezone" />
   </SelectTrigger>
   <SelectContent>
@@ -87,7 +87,7 @@ The SelectTrigger supports size variants through CVA styling.
 ```tsx
 {/* Small */}
 <Select>
-  <SelectTrigger className="w-[180px] h-8 text-sm">
+  <SelectTrigger aria-label="Small select" className="w-[180px] h-8 text-sm">
     <SelectValue placeholder="Small" />
   </SelectTrigger>
   <SelectContent>
@@ -98,7 +98,7 @@ The SelectTrigger supports size variants through CVA styling.
 
 {/* Medium (default) */}
 <Select>
-  <SelectTrigger className="w-[180px]">
+  <SelectTrigger aria-label="Medium select" className="w-[180px]">
     <SelectValue placeholder="Medium (default)" />
   </SelectTrigger>
   <SelectContent>
@@ -109,7 +109,7 @@ The SelectTrigger supports size variants through CVA styling.
 
 {/* Large */}
 <Select>
-  <SelectTrigger className="w-[180px] h-12 text-lg">
+  <SelectTrigger aria-label="Large select" className="w-[180px] h-12 text-lg">
     <SelectValue placeholder="Large" />
   </SelectTrigger>
   <SelectContent>
@@ -131,7 +131,7 @@ The SelectTrigger supports size variants through CVA styling.
   <PreviewCode>
 ```tsx
 <Select disabled>
-  <SelectTrigger className="w-[200px]">
+  <SelectTrigger aria-label="Disabled select" className="w-[200px]">
     <SelectValue placeholder="Disabled select" />
   </SelectTrigger>
   <SelectContent>
@@ -150,7 +150,7 @@ The SelectTrigger supports size variants through CVA styling.
   <PreviewCode>
 ```tsx
 <Select>
-  <SelectTrigger className="w-[200px]">
+  <SelectTrigger aria-label="Availability" className="w-[200px]">
     <SelectValue placeholder="Pick an option" />
   </SelectTrigger>
   <SelectContent>
@@ -326,8 +326,7 @@ function CountrySelector() {
   const [country, setCountry] = useState('');
 
   return (
-    <div className="space-y-2">
-      <label className="block text-sm font-medium">Country</label>
+    <FormField label="Country" name="country">
       <Select value={country} onValueChange={setCountry}>
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Select your country" />
@@ -355,7 +354,7 @@ function CountrySelector() {
           </SelectGroup>
         </SelectContent>
       </Select>
-    </div>
+    </FormField>
   );
 }
 ```
@@ -369,8 +368,7 @@ function ProfileForm() {
 
   return (
     <form className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium mb-1">Role</label>
+      <FormField label="Role" name="role">
         <Select value={role} onValueChange={setRole}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="Select role" />
@@ -381,9 +379,8 @@ function ProfileForm() {
             <SelectItem value="viewer">Viewer</SelectItem>
           </SelectContent>
         </Select>
-      </div>
-      <div>
-        <label className="block text-sm font-medium mb-1">Department</label>
+      </FormField>
+      <FormField label="Department" name="department">
         <Select value={department} onValueChange={setDepartment}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="Select department" />
@@ -395,7 +392,7 @@ function ProfileForm() {
             <SelectItem value="sales">Sales</SelectItem>
           </SelectContent>
         </Select>
-      </div>
+      </FormField>
       <Button type="submit">Save Profile</Button>
     </form>
   );
@@ -405,10 +402,10 @@ function ProfileForm() {
 ### Dynamic Options
 
 ```tsx
-function DynamicSelect({ options, loading }) {
+function DynamicSelect({ label, options, loading }) {
   return (
     <Select disabled={loading}>
-      <SelectTrigger className="w-[240px]">
+      <SelectTrigger aria-label={label} className="w-[240px]">
         <SelectValue placeholder={loading ? 'Loading...' : 'Select an option'} />
       </SelectTrigger>
       <SelectContent>
@@ -450,7 +447,7 @@ The Select component is built on Radix UI and follows WAI-ARIA best practices:
 ### Best Practices
 
 - Always provide a descriptive placeholder via SelectValue
-- Pair Select with a visible label for form context
+- Pair Select with a visible label by wrapping it in a `FormField`, or set `aria-label` on SelectTrigger. The placeholder is not a name
 - Use SelectGroup and SelectLabel for long lists of options
 - Disable individual items rather than hiding them to maintain context
 - Provide clear, concise option labels

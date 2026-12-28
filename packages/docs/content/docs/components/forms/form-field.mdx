@@ -76,7 +76,7 @@ import { FormField } from '@nim-ui/components';
   <FormField
 
     label="Email"
-    name="email"
+    name="workEmail"
     error="Please enter a valid email address."
     required
   >
@@ -87,7 +87,7 @@ import { FormField } from '@nim-ui/components';
 ```tsx
 <FormField
   label="Email"
-  name="email"
+  name="workEmail"
   error="Please enter a valid email address."
   required
 >
@@ -170,7 +170,7 @@ Put the FormField inside the `Select`, directly around the `SelectTrigger`, so t
     <FormField label="Last name" name="lastName" required>
       <Input placeholder="Doe" />
     </FormField>
-    <FormField label="Email" name="email" required helperText="We will never share your email.">
+    <FormField label="Email" name="contactEmail" required helperText="We will never share your email.">
       <Input type="email" placeholder="jane@example.com" />
     </FormField>
     <Select>
@@ -199,7 +199,7 @@ Put the FormField inside the `Select`, directly around the `SelectTrigger`, so t
   <FormField label="Last name" name="lastName" required>
     <Input placeholder="Doe" />
   </FormField>
-  <FormField label="Email" name="email" required helperText="We will never share your email.">
+  <FormField label="Email" name="contactEmail" required helperText="We will never share your email.">
     <Input type="email" placeholder="jane@example.com" />
   </FormField>
   <Select>
