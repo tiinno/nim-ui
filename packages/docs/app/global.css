@@ -262,7 +262,8 @@ body {
  * Radius and elevation come from the kit's tokens (0.5rem / control
  * elevation) instead of fumadocs' 0.75rem and stock Tailwind elevation.
  */
-#nd-page figure.shiki {
+#nd-page figure.shiki,
+.fd-home figure.shiki {
   border-radius: var(--radius-md);
   border-color: var(--color-fd-border);
   box-shadow: var(--shadow-control);
@@ -296,7 +297,8 @@ body {
  * primary-400 because primary-400 measures 2.73:1 on the light card (below
  * the 3:1 non-text minimum); --color-fd-ring measures 5.72:1 / 7.26:1.
  */
-#nd-page figure.shiki button:focus-visible {
+#nd-page figure.shiki button:focus-visible,
+.fd-home figure.shiki button:focus-visible {
   @apply ring-2 ring-fd-ring ring-offset-2 ring-offset-fd-card;
 }
 
