@@ -33,7 +33,7 @@ Combobox is a controlled component — manage `open` and the selected `value` yo
   <PreviewCode>
 ```tsx
 <Combobox open={open} onOpenChange={setOpen}>
-  <ComboboxTrigger className="w-64">
+  <ComboboxTrigger aria-label="Framework" className="w-64">
     {selected?.label ?? 'Select a framework…'}
   </ComboboxTrigger>
   <ComboboxContent>
@@ -92,7 +92,7 @@ export function FrameworkPicker() {
 
   return (
     <Combobox open={open} onOpenChange={setOpen}>
-      <ComboboxTrigger className="w-64">
+      <ComboboxTrigger aria-label="Framework" className="w-64">
         {selected?.label ?? 'Select a framework…'}
       </ComboboxTrigger>
       <ComboboxContent>
@@ -126,7 +126,7 @@ Use `ComboboxGroup` with a `heading` prop to label sections. Insert `ComboboxSep
 
 ```tsx
 <Combobox open={open} onOpenChange={setOpen}>
-  <ComboboxTrigger>Select an action…</ComboboxTrigger>
+  <ComboboxTrigger aria-label="Action">Select an action…</ComboboxTrigger>
   <ComboboxContent>
     <ComboboxInput placeholder="Type a command…" />
     <ComboboxList>
@@ -252,6 +252,7 @@ Mark individual items as disabled — they remain visible but can't be selected.
 
 - Trigger has `role="combobox"` and supports `aria-expanded` via Radix Popover state
 - Inside a `FormField`, the label and the error or helper text are associated with the trigger
+- Outside a `FormField`, set `aria-label` on `ComboboxTrigger`. The placeholder or selected text is not a name
 - Full keyboard support through cmdk: Arrow Up/Down to navigate, Enter to select, Escape to close
 - Typing in `ComboboxInput` filters items with fuzzy matching
 - Active item tracked with `aria-activedescendant`, highlighted via `data-[selected=true]`

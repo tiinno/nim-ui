@@ -27,7 +27,7 @@ export function ComboboxBasicDemo() {
 
   return (
     <Combobox open={open} onOpenChange={setOpen}>
-      <ComboboxTrigger className="w-64">
+      <ComboboxTrigger aria-label="Framework" className="w-64">
         {selected?.label ?? 'Select a framework…'}
       </ComboboxTrigger>
       <ComboboxContent>

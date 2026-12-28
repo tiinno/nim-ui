@@ -23,3 +23,13 @@ test('the FormField page has no duplicate ids', async ({ page }) => {
     'A label points at the first element with its id, so clicking a later one focuses the wrong field.'
   ).toEqual([]);
 });
+
+for (const { path, name } of [
+  { path: '/components/forms/combobox/', name: 'Framework' },
+  { path: '/components/forms/multi-select/', name: 'Review owners' },
+]) {
+  test(`the combobox on ${path} has an accessible name`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('combobox')).toHaveAccessibleName(name);
+  });
+}
