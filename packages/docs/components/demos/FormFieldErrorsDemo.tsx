@@ -11,6 +11,7 @@ import {
   ComboboxTrigger,
   DatePicker,
   FormField,
+  MultiSelect,
   QuantitySelector,
   Select,
   SelectContent,
@@ -50,11 +51,20 @@ export function FormFieldErrorsDemo() {
           </ComboboxContent>
         </Combobox>
       </FormField>
+      <FormField label="Teams" name="error-teams" error="Pick one team.">
+        <MultiSelect
+          options={[
+            { label: 'Support', value: 'support' },
+            { label: 'Billing', value: 'billing' },
+          ]}
+          defaultValue={['support', 'billing']}
+        />
+      </FormField>
       <FormField label="Due date" name="error-due-date" error="Pick a due date.">
         <DatePicker />
       </FormField>
-      <FormField label="Cutoff time" name="error-cutoff" error="Pick a cutoff time.">
-        <TimePicker />
+      <FormField label="Cutoff time" name="error-cutoff" error="Choose a time before 16:00.">
+        <TimePicker defaultValue="17:00" />
       </FormField>
       <FormField label="Price" name="error-price" error="Narrow the price range.">
         <Slider defaultValue={[20, 80]} />

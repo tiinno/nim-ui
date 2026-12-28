@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
+import { useValueDescription } from '../lib/field-props';
 import { cn } from '../lib/utils';
 import {
   formatDateOnlyValue,
@@ -88,6 +89,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     },
     ref
   ) => {
+    const { valueProps, describedBy } = useValueDescription(ariaDescribedBy);
     const [internalDate, setInternalDate] = React.useState<Date | undefined>(
       defaultValue
     );
@@ -103,7 +105,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
         <PopoverTrigger
           ref={ref}
           id={id}
-          aria-describedby={ariaDescribedBy}
+          aria-describedby={describedBy}
           aria-invalid={ariaInvalid}
           disabled={disabled}
           className={cn(
@@ -132,7 +134,7 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             <line x1="8" y1="2" x2="8" y2="6" />
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
-          <span className="min-w-0 truncate">
+          <span {...valueProps} className="min-w-0 truncate">
             {date
               ? formatDateValue(date, {
                   calendar,
@@ -238,6 +240,7 @@ const DateRangePicker = React.forwardRef<
     },
     ref
   ) => {
+    const { valueProps, describedBy } = useValueDescription(ariaDescribedBy);
     const [internalRange, setInternalRange] = React.useState<
       DateRange | undefined
     >(defaultValue);
@@ -281,7 +284,7 @@ const DateRangePicker = React.forwardRef<
           <PopoverTrigger
             ref={ref}
             id={id}
-            aria-describedby={ariaDescribedBy}
+            aria-describedby={describedBy}
             aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
@@ -310,7 +313,7 @@ const DateRangePicker = React.forwardRef<
               <line x1="8" y1="2" x2="8" y2="6" />
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
-            <span className="min-w-0 truncate">{displayLabel}</span>
+            <span {...valueProps} className="min-w-0 truncate">{displayLabel}</span>
           </PopoverTrigger>
           <PopoverContent padding="none" className="w-auto">
             <div className="flex flex-col sm:flex-row">

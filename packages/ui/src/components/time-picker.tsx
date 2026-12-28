@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useValueDescription } from '../lib/field-props';
 import { cn } from '../lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 import { buttonVariants } from './button';
@@ -85,6 +86,7 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
     },
     ref
   ) => {
+    const { valueProps, describedBy } = useValueDescription(ariaDescribedBy);
     const [internalValue, setInternalValue] = React.useState<string | undefined>(
       defaultValue
     );
@@ -105,7 +107,7 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
           <PopoverTrigger
             ref={ref}
             id={id}
-            aria-describedby={ariaDescribedBy}
+            aria-describedby={describedBy}
             aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
@@ -134,7 +136,7 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
             </svg>
             {/* Content rather than an aria-label, which would override an associated label. */}
             <span className="sr-only">{'Choose time '}</span>
-            <span className="min-w-0 truncate">
+            <span {...valueProps} className="min-w-0 truncate">
               {selected ? formatTimeLabel(selected, hourCycle) : placeholder}
             </span>
           </PopoverTrigger>

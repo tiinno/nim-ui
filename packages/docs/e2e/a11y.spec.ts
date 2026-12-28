@@ -444,23 +444,25 @@ test('a FormField names and describes controls that are not plain inputs', async
     .map((node) => ({
       role: node.role?.value,
       name: node.name?.value,
+      value: node.value?.value,
       description: node.description?.value,
       invalid: node.properties?.find((property) => property.name === 'invalid')?.value.value,
     }));
 
   for (const expected of [
-    { role: 'combobox', name: 'Queue', description: 'Choose a queue.', invalid: 'true' },
-    { role: 'combobox', name: 'Owner', description: 'Assign an owner.', invalid: 'true' },
-    { role: 'button', name: 'Due date', description: 'Pick a due date.', invalid: 'true' },
-    { role: 'button', name: 'Cutoff time', description: 'Pick a cutoff time.', invalid: 'true' },
+    { role: 'combobox', name: 'Queue', value: 'Select a queue', description: 'Choose a queue.', invalid: 'true' },
+    { role: 'combobox', name: 'Owner', value: 'Select an owner', description: 'Assign an owner.', invalid: 'true' },
+    { role: 'combobox', name: 'Teams', value: 'Support, Billing', description: 'Pick one team.', invalid: 'true' },
+    { role: 'button', name: 'Due date', description: 'Pick a date Pick a due date.', invalid: 'true' },
+    { role: 'button', name: 'Cutoff time', description: '17:00 Choose a time before 16:00.', invalid: 'true' },
     { role: 'slider', name: 'Price Minimum value', description: 'Narrow the price range.', invalid: 'true' },
     { role: 'slider', name: 'Price Maximum value', description: 'Narrow the price range.', invalid: 'true' },
     { role: 'spinbutton', name: 'Seats', description: 'Only 3 seats are left.', invalid: 'true' },
   ]) {
     expect(
       controls,
-      `${expected.name} lost its label, its error or its invalid state on the way to its focusable element.`
-    ).toContainEqual(expected);
+      `${expected.name} lost its label, its value, its error or its invalid state on the way to its focusable element.`
+    ).toContainEqual(expect.objectContaining(expected));
   }
 });
 
@@ -472,10 +474,23 @@ test('an aria-label on a Slider names its thumbs', async ({ page }) => {
   }
 });
 
-test('a TimePicker with no label is named by its purpose and value', async ({ page }) => {
+test('a TimePicker keeps its value whether or not it has a label', async ({ page }) => {
   await page.goto('/components/forms/time-picker/');
 
-  await expect(
-    page.getByRole('button', { name: 'Choose time 17:00', exact: true }).first()
-  ).toBeVisible();
+  const cdp = await page.context().newCDPSession(page);
+  const triggers = async () => {
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    return nodes
+      .filter((node) => node.role?.value === 'button')
+      .map((node) => ({ name: node.name?.value, description: node.description?.value ?? '' }));
+  };
+
+  // Polled: the description is added on hydration, once the label can be looked up.
+  await expect
+    .poll(triggers, 'A <label htmlFor> replaced the value and nothing else carries it.')
+    .toContainEqual({ name: 'Shift start', description: '09:00' });
+  expect(await triggers(), 'An unlabelled trigger lost its value or announces it twice.').toContainEqual({
+    name: 'Choose time 17:00',
+    description: '',
+  });
 });

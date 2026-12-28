@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Combobox, ComboboxTrigger } from './combobox';
 import { DateFilter } from './date-filter';
 import { DatePicker, DateRangePicker } from './date-picker';
@@ -14,13 +15,44 @@ import { Slider } from './slider';
 import { TagsInput } from './tags-input';
 import { TimePicker } from './time-picker';
 
+const date = new Date(2026, 11, 28, 9, 30);
+const range = { from: date, to: new Date(2026, 11, 30, 17, 0) };
+
+/** Pickers whose trigger is a button: name, empty, filled, placeholder text, value text. */
+const pickers: [string, React.ReactElement, React.ReactElement, string, string][] = [
+  ['DatePicker', <DatePicker />, <DatePicker value={date} />, 'Pick a date', 'December 28, 2026'],
+  [
+    'DateRangePicker',
+    <DateRangePicker />,
+    <DateRangePicker value={range} />,
+    'Pick a date range',
+    'Dec 28, 2026 - Dec 30, 2026',
+  ],
+  ['TimePicker', <TimePicker />, <TimePicker value="17:00" />, 'Pick a time', '17:00'],
+  [
+    'DateTimePicker',
+    <DateTimePicker />,
+    <DateTimePicker value={date} />,
+    'Pick date and time',
+    'December 28, 2026 09:30',
+  ],
+  [
+    'DateTimeRangePicker',
+    <DateTimeRangePicker />,
+    <DateTimeRangePicker value={range} dateFormat="PPP" />,
+    'Pick date and time range',
+    'December 28, 2026 09:30 - December 30, 2026 17:00',
+  ],
+  [
+    'DateFilter',
+    <DateFilter />,
+    <DateFilter value={range} />,
+    'Filter by date',
+    'Dec 28, 2026 - Dec 30, 2026',
+  ],
+];
+
 const controls: [string, React.ReactElement][] = [
-  ['DatePicker', <DatePicker />],
-  ['DateRangePicker', <DateRangePicker />],
-  ['TimePicker', <TimePicker />],
-  ['DateTimePicker', <DateTimePicker />],
-  ['DateTimeRangePicker', <DateTimeRangePicker />],
-  ['DateFilter', <DateFilter />],
   ['MultiSelect', <MultiSelect options={[]} />],
   ['TagsInput', <TagsInput />],
   ['FileUpload', <FileUpload />],
@@ -105,6 +137,81 @@ describe.each([
     expect(trigger).toHaveAttribute('id', 'own-id');
     expect(trigger).toHaveAttribute('aria-invalid', 'false');
     expect(trigger).toHaveAccessibleDescription('Only active queues Pick a queue');
+  });
+});
+
+describe.each(pickers)('%s value', (_, empty, filled, placeholder, valueText) => {
+  it.each([
+    ['placeholder', empty, placeholder],
+    ['value', filled, valueText],
+  ])('describes a trigger labelled by a FormField with its %s, then the error', (_, control, text) => {
+    render(
+      <FormField label="Field" name="field" error="This field is required">
+        {control}
+      </FormField>
+    );
+
+    const trigger = screen.getByRole('button');
+    trigger.focus();
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAccessibleName('Field');
+    expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    expect(trigger).toHaveAccessibleDescription(`${text} This field is required`);
+  });
+
+  it('describes a trigger labelled by a plain label with its value', () => {
+    render(
+      <>
+        <label htmlFor="own">Field</label>
+        {React.cloneElement(filled as React.ReactElement<{ id?: string }>, { id: 'own' })}
+      </>
+    );
+
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAccessibleName('Field');
+    expect(trigger).toHaveAccessibleDescription(valueText);
+    expect(trigger).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('leaves the value in the name only when there is no label', () => {
+    render(filled);
+
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAccessibleName(new RegExp(`${valueText}$`));
+    expect(trigger).not.toHaveAttribute('aria-describedby');
+  });
+});
+
+describe('Picker value updates', () => {
+  it('describes the trigger with the newly picked value', async () => {
+    render(
+      <FormField label="Cutoff" name="cutoff">
+        <TimePicker />
+      </FormField>
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Cutoff' });
+    await userEvent.click(trigger);
+    await userEvent.click(screen.getByText('09:00'));
+    expect(trigger).toHaveAccessibleDescription('09:00');
+  });
+
+  it('follows a label that is added or removed later', () => {
+    const view = (labelled: boolean) => (
+      <>
+        {labelled && <label htmlFor="own">Cutoff</label>}
+        <TimePicker id="own" value="17:00" />
+      </>
+    );
+    const { rerender } = render(view(false));
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAccessibleDescription('');
+
+    rerender(view(true));
+    expect(trigger).toHaveAccessibleDescription('17:00');
+
+    rerender(view(false));
+    expect(trigger).toHaveAccessibleDescription('');
   });
 });
 

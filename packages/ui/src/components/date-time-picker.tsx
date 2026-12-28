@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { Locale } from 'date-fns';
 import type { DateRange } from 'react-day-picker';
+import { useValueDescription } from '../lib/field-props';
 import { cn } from '../lib/utils';
 import {
   formatDateValue,
@@ -168,6 +169,7 @@ const DateTimePicker = React.forwardRef<HTMLButtonElement, DateTimePickerProps>(
     },
     ref
   ) => {
+    const { valueProps, describedBy } = useValueDescription(ariaDescribedBy);
     const [internalValue, setInternalValue] = React.useState<Date | undefined>(
       defaultValue
     );
@@ -197,7 +199,7 @@ const DateTimePicker = React.forwardRef<HTMLButtonElement, DateTimePickerProps>(
           <PopoverTrigger
             ref={ref}
             id={id}
-            aria-describedby={ariaDescribedBy}
+            aria-describedby={describedBy}
             aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
@@ -227,7 +229,7 @@ const DateTimePicker = React.forwardRef<HTMLButtonElement, DateTimePickerProps>(
               <path d="M3 10h18" />
               <path d="M12 14v3l2 1" />
             </svg>
-            <span className="min-w-0 truncate">
+            <span {...valueProps} className="min-w-0 truncate">
               {selected
                 ? `${formatDateValue(selected, {
                     calendar,
@@ -307,6 +309,7 @@ const DateTimeRangePicker = React.forwardRef<
     },
     ref
   ) => {
+    const { valueProps, describedBy } = useValueDescription(ariaDescribedBy);
     const [internalValue, setInternalValue] = React.useState<
       DateTimeRange | undefined
     >(defaultValue);
@@ -369,7 +372,7 @@ const DateTimeRangePicker = React.forwardRef<
           <PopoverTrigger
             ref={ref}
             id={id}
-            aria-describedby={ariaDescribedBy}
+            aria-describedby={describedBy}
             aria-invalid={ariaInvalid}
             disabled={disabled}
             className={cn(
@@ -400,7 +403,7 @@ const DateTimeRangePicker = React.forwardRef<
               <path d="M7 14h4" />
               <path d="M13 18h4" />
             </svg>
-            <span className="min-w-0 truncate">{label}</span>
+            <span {...valueProps} className="min-w-0 truncate">{label}</span>
           </PopoverTrigger>
           <PopoverContent padding="none" className="w-auto">
             <div className="flex flex-col sm:flex-row">

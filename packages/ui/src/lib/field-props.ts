@@ -32,3 +32,26 @@ export function useFieldProps(own: FieldProps): FieldProps {
     'aria-invalid': own['aria-invalid'] ?? field['aria-invalid'],
   };
 }
+
+/**
+ * Describes a picker's trigger button with the value it shows, ahead of any other description.
+ * An associated label replaces the button's content as its name, which would leave the value
+ * unannounced. Without a label the content is the name, so describing it too would repeat it.
+ */
+export function useValueDescription(describedBy: string | undefined) {
+  const id = React.useId();
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [labelled, setLabelled] = React.useState(false);
+
+  // Every render: only the DOM knows about a `<label htmlFor>`, and it can come and go.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- a boolean, so an unchanged value ends it.
+  React.useEffect(() => {
+    setLabelled(Boolean(ref.current?.closest('button')?.labels.length));
+  });
+
+  return {
+    /** For the element inside the trigger that renders the value or placeholder. */
+    valueProps: { id, ref },
+    describedBy: labelled ? [id, describedBy].filter(Boolean).join(' ') : describedBy,
+  };
+}
