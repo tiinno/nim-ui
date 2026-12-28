@@ -6,8 +6,10 @@ const viewSwitcherVariants = cva(
   'flex min-w-0 gap-1 overflow-x-auto rounded-md border border-neutral-200 bg-neutral-50 p-1 dark:border-neutral-800 dark:bg-neutral-900/60'
 );
 
+// The scroll margin equals the bar's padding, so a view scrolled to an edge keeps
+// room for its focus outline.
 const viewSwitcherItemVariants = cva(
- 'group inline-flex min-w-max items-center gap-2 rounded-md text-left font-medium transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-primary-500 dark:focus-visible:outline-primary-400 disabled:pointer-events-none disabled:opacity-50',
+ 'group inline-flex min-w-max scroll-mx-1 items-center gap-2 rounded-md text-left font-medium transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-primary-500 dark:focus-visible:outline-primary-400 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       selected: {
@@ -87,6 +89,12 @@ const ViewSwitcher = React.forwardRef<HTMLDivElement, ViewSwitcherProps>(
 );
 ViewSwitcher.displayName = 'ViewSwitcher';
 
+/** Browsers leave a partly visible button where it is on focus, so scroll it in. */
+function reveal(view: HTMLElement) {
+  // Optional call: jsdom has no scrollIntoView, and consumers click views in tests.
+  view.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+}
+
 export interface ViewSwitcherItemProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onSelect'> {
   value: string;
@@ -106,6 +114,7 @@ const ViewSwitcherItem = React.forwardRef<HTMLButtonElement, ViewSwitcherItemPro
       meta,
       onSelect,
       onClick,
+      onFocus,
       children,
       type = 'button',
       ...props
@@ -125,6 +134,15 @@ const ViewSwitcherItem = React.forwardRef<HTMLButtonElement, ViewSwitcherItemPro
           onClick?.(event);
           if (!event.defaultPrevented) {
             onSelect?.(value);
+            reveal(event.currentTarget);
+          }
+        }}
+        onFocus={(event) => {
+          onFocus?.(event);
+          // A mouse press waits for the click above: moving the view out from
+          // under the pointer between press and release would lose the click.
+          if (event.currentTarget.matches(':focus-visible')) {
+            reveal(event.currentTarget);
           }
         }}
         {...props}

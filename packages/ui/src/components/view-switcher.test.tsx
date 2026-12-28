@@ -95,6 +95,25 @@ describe('ViewSwitcher', () => {
     expect(handleSelect).toHaveBeenCalledWith('failed');
   });
 
+  it('still calls the onFocus and onClick handlers a consumer passes', async () => {
+    const handleFocus = vi.fn();
+    const handleClick = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <ViewSwitcher>
+        <ViewSwitcherItem value="failed" onFocus={handleFocus} onClick={handleClick}>
+          Failed payments
+        </ViewSwitcherItem>
+      </ViewSwitcher>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Failed payments' }));
+
+    expect(handleFocus).toHaveBeenCalledTimes(1);
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
   it('supports disabled views and prevents selection callbacks', async () => {
     const handleSelect = vi.fn();
     const user = userEvent.setup();
