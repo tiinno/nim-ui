@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -7,6 +7,8 @@ import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 
 const packageRoot = resolve(__dirname, '..');
+const distIsolatedPath = join(packageRoot, 'dist/styles-isolated.css');
+
 function packagedFiles(tarballPath: string) {
   const tar = gunzipSync(readFileSync(tarballPath));
   const files = new Map<string, string>();
@@ -39,22 +41,24 @@ describe('the isolated stylesheet package contract', () => {
   it('packs an opt-in scoped stylesheet without resets or global token names', () => {
     const output = join(tmpdir(), `nim-ui-isolated-styles-${randomUUID()}`);
 
-    try {
-      const command = process.platform === 'win32' ? process.env.ComSpec ?? 'cmd.exe' : 'pnpm';
-      const buildArgs = process.platform === 'win32'
-        ? ['/d', '/c', 'pnpm run build']
-        : ['run', 'build'];
-      const packDestination = output.replace(/\\/g, '/');
-      const args = process.platform === 'win32'
-        ? ['/d', '/c', `pnpm pack --pack-destination ${packDestination}`]
-        : ['pack', '--pack-destination', packDestination];
+    // Never build here: `clean: true` empties the `dist` that other test files
+    // are reading in parallel workers. `test:run` depends on `build` instead.
+    if (!existsSync(distIsolatedPath)) {
+      throw new Error(
+        `packages/ui/dist/styles-isolated.css does not exist at ${distIsolatedPath}.\n` +
+          'Run `pnpm --filter @nim-ui/components build` first.'
+      );
+    }
 
-      execFileSync(command, buildArgs, {
+    try {
+      execSync(`pnpm pack --pack-destination "${output.replace(/\\/g, '/')}"`, {
         cwd: packageRoot,
         stdio: 'pipe',
       });
-      execFileSync(command, args, {
+      // Same command as the build script, but to stdout.
+      const freshStylesheet = execSync('pnpm exec postcss ./src/styles-isolated.css', {
         cwd: packageRoot,
+        encoding: 'utf8',
         stdio: 'pipe',
       });
 
@@ -67,6 +71,11 @@ describe('the isolated stylesheet package contract', () => {
 
       expect(manifest.exports?.['./styles/isolated']).toBe('./dist/styles-isolated.css');
       expect(stylesheet, 'The packed stylesheet must be non-empty.').not.toHaveLength(0);
+      expect(
+        stylesheet === freshStylesheet,
+        'The packed stylesheet is stale: it differs from a fresh compile of src/styles-isolated.css. ' +
+          'Run `pnpm --filter @nim-ui/components build` first.'
+      ).toBe(true);
       expect(stylesheet).toContain('--nim-color-primary-500');
       expect(stylesheet).not.toMatch(/--color-(?:primary|neutral|success|warning|error|info)-/);
       expect(stylesheet).not.toMatch(/--font-/);
