@@ -1,0 +1,44 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  // Files outside this package that its tests read. All three tasks run the same
+  // suite, so keep the lists identical. `[(]home[)]`: turbo rejects bare parens.
+  "tasks": {
+    "test": {
+      "dependsOn": ["build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/docs/content/docs/components/**",
+        "$TURBO_ROOT$/packages/docs/app/[(]home[)]/page.tsx",
+        "$TURBO_ROOT$/llms.txt",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/CLAUDE.md",
+        "$TURBO_ROOT$/tsconfig.json"
+      ]
+    },
+    "test:run": {
+      "dependsOn": ["build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/docs/content/docs/components/**",
+        "$TURBO_ROOT$/packages/docs/app/[(]home[)]/page.tsx",
+        "$TURBO_ROOT$/llms.txt",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/CLAUDE.md",
+        "$TURBO_ROOT$/tsconfig.json"
+      ]
+    },
+    "test:coverage": {
+      "dependsOn": ["build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/docs/content/docs/components/**",
+        "$TURBO_ROOT$/packages/docs/app/[(]home[)]/page.tsx",
+        "$TURBO_ROOT$/llms.txt",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/CLAUDE.md",
+        "$TURBO_ROOT$/tsconfig.json"
+      ]
+    }
+  }
+}
