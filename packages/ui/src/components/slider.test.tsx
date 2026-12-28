@@ -64,27 +64,78 @@ describe('Slider', () => {
   describe('Accessibility', () => {
     it('single thumb has Value label', () => {
       render(<Slider defaultValue={[50]} />);
-      expect(screen.getByLabelText('Value')).toBeInTheDocument();
+      expect(screen.getByRole('slider')).toHaveAccessibleName('Value');
     });
 
     it('range thumbs have Minimum/Maximum labels', () => {
       render(<Slider defaultValue={[20, 80]} />);
-      expect(screen.getByLabelText('Minimum value')).toBeInTheDocument();
-      expect(screen.getByLabelText('Maximum value')).toBeInTheDocument();
+      const [min, max] = screen.getAllByRole('slider');
+      expect(min).toHaveAccessibleName('Minimum value');
+      expect(max).toHaveAccessibleName('Maximum value');
     });
 
-    it('supports aria-label override on root', () => {
+    it('names a single thumb with aria-label', () => {
+      render(<Slider defaultValue={[50]} aria-label="Volume" />);
+      expect(screen.getByRole('slider')).toHaveAccessibleName('Volume');
+    });
+
+    it('names a single thumb with aria-labelledby', () => {
+      render(
+        <>
+          <span id="volume-label">Volume</span>
+          <Slider defaultValue={[50]} aria-labelledby="volume-label" />
+        </>
+      );
+      expect(screen.getByRole('slider')).toHaveAccessibleName('Volume');
+    });
+
+    it('keeps range thumbs distinguishable with aria-label', () => {
+      render(<Slider defaultValue={[20, 80]} aria-label="Price" />);
+      const [min, max] = screen.getAllByRole('slider');
+      expect(min).toHaveAccessibleName('Price Minimum value');
+      expect(max).toHaveAccessibleName('Price Maximum value');
+    });
+
+    it('keeps range thumbs distinguishable with aria-labelledby', () => {
+      render(
+        <>
+          <span id="price-label">Price</span>
+          <Slider defaultValue={[20, 80]} aria-labelledby="price-label" />
+        </>
+      );
+      const [min, max] = screen.getAllByRole('slider');
+      expect(min).toHaveAccessibleName('Price Minimum value');
+      expect(max).toHaveAccessibleName('Price Maximum value');
+    });
+
+    it('prefers aria-labelledby over aria-label', () => {
+      render(
+        <>
+          <span id="price-label">Price</span>
+          <Slider
+            defaultValue={[20, 80]}
+            aria-label="Cost"
+            aria-labelledby="price-label"
+          />
+        </>
+      );
+      const [min, max] = screen.getAllByRole('slider');
+      expect(min).toHaveAccessibleName('Price Minimum value');
+      expect(max).toHaveAccessibleName('Price Maximum value');
+    });
+
+    it('does not leave the name on the root, which has no role to carry it', () => {
       render(
         <Slider
           defaultValue={[50]}
           aria-label="Volume"
+          aria-labelledby="volume-label"
           data-testid="slider"
         />
       );
-      expect(screen.getByTestId('slider')).toHaveAttribute(
-        'aria-label',
-        'Volume'
-      );
+      const root = screen.getByTestId('slider');
+      expect(root).not.toHaveAttribute('aria-label');
+      expect(root).not.toHaveAttribute('aria-labelledby');
     });
   });
 

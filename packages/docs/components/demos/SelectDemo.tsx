@@ -12,7 +12,7 @@ import {
 export function SelectDefault() {
   return (
     <Select>
-      <SelectTrigger className="w-[200px]">
+      <SelectTrigger aria-label="Fruit" className="w-[200px]">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -29,7 +29,7 @@ export function SelectDefault() {
 export function SelectGrouped() {
   return (
     <Select>
-      <SelectTrigger className="w-[240px]">
+      <SelectTrigger aria-label="Timezone" className="w-[240px]">
         <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
       <SelectContent>
@@ -54,7 +54,7 @@ export function SelectSizes() {
   return (
     <div className="flex flex-col gap-4">
       <Select>
-        <SelectTrigger className="w-[180px] h-8 text-sm">
+        <SelectTrigger aria-label="Small select" className="w-[180px] h-8 text-sm">
           <SelectValue placeholder="Small" />
         </SelectTrigger>
         <SelectContent>
@@ -63,7 +63,7 @@ export function SelectSizes() {
         </SelectContent>
       </Select>
       <Select>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger aria-label="Medium select" className="w-[180px]">
           <SelectValue placeholder="Medium (default)" />
         </SelectTrigger>
         <SelectContent>
@@ -72,7 +72,7 @@ export function SelectSizes() {
         </SelectContent>
       </Select>
       <Select>
-        <SelectTrigger className="w-[180px] h-12 text-lg">
+        <SelectTrigger aria-label="Large select" className="w-[180px] h-12 text-lg">
           <SelectValue placeholder="Large" />
         </SelectTrigger>
         <SelectContent>
@@ -87,7 +87,7 @@ export function SelectSizes() {
 export function SelectDisabled() {
   return (
     <Select disabled>
-      <SelectTrigger className="w-[200px]">
+      <SelectTrigger aria-label="Disabled select" className="w-[200px]">
         <SelectValue placeholder="Disabled select" />
       </SelectTrigger>
       <SelectContent>
@@ -100,7 +100,7 @@ export function SelectDisabled() {
 export function SelectDisabledItems() {
   return (
     <Select>
-      <SelectTrigger className="w-[200px]">
+      <SelectTrigger aria-label="Availability" className="w-[200px]">
         <SelectValue placeholder="Pick an option" />
       </SelectTrigger>
       <SelectContent>

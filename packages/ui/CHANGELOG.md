@@ -40,6 +40,11 @@ the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Slider and QuantitySelector inside a FormField pass its label, error and invalid
   state to their thumbs and number input. `id`, `aria-describedby` and
   `aria-invalid` also stay on the wrapper, so selectors on it still match.
+- `aria-label` and `aria-labelledby` on Slider now name its thumbs. They were set on
+  the root, which has no role, so the thumb was still announced as "Value". Range
+  thumbs add their own end, such as "Price Minimum value". `aria-labelledby` wins over
+  `aria-label`, and either wins over a FormField label. Neither attribute is on the
+  root any more, so a selector such as `[aria-label="Volume"]` now matches the thumb.
 
 ## [0.1.1] - 2026-08-09
 
