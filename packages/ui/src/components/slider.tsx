@@ -25,6 +25,12 @@ import { cn } from '../lib/utils';
  * const [value, setValue] = useState([30]);
  * <Slider value={value} onValueChange={setValue} min={0} max={100} />
  * ```
+ *
+ * @example
+ * ```tsx
+ * // Thumbs are named "Price Minimum value" and "Price Maximum value"
+ * <Slider defaultValue={[20, 80]} aria-label="Price" />
+ * ```
  */
 
 const sliderTrackVariants = cva(
@@ -66,9 +72,20 @@ export interface SliderProps
 const Slider = React.forwardRef<
   React.ComponentRef<typeof SliderPrimitive.Root>,
   SliderProps
->(({ className, size, defaultValue, value, ...props }, ref) => {
+>(({
+  className,
+  size,
+  defaultValue,
+  value,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  ...props
+}, ref) => {
   const currentValue = value ?? defaultValue ?? [0];
-  const labelId = useFieldLabelId(props.id);
+  const isRange = currentValue.length > 1;
+  const fieldLabelId = useFieldLabelId(props.id);
+  // The Slider's own name wins over the FormField label, as it does on a native input.
+  const labelledBy = ariaLabelledBy || (ariaLabel ? undefined : fieldLabelId);
   const thumbId = React.useId();
   return (
     <SliderPrimitive.Root
@@ -90,16 +107,12 @@ const Slider = React.forwardRef<
           id={`${thumbId}-${i}`}
           className={cn(sliderThumbVariants({ size }))}
           aria-label={
-            currentValue.length > 1
-              ? i === 0
-                ? 'Minimum value'
-                : 'Maximum value'
-              : 'Value'
+            [!labelledBy && ariaLabel, isRange && (i === 0 ? 'Minimum value' : 'Maximum value')]
+              .filter(Boolean)
+              .join(' ') || 'Value'
           }
-          // A range thumb also references itself, which appends its own aria-label to the field's.
-          aria-labelledby={
-            labelId && currentValue.length > 1 ? `${labelId} ${thumbId}-${i}` : labelId
-          }
+          // A range thumb also references itself, which appends its own aria-label to the label's.
+          aria-labelledby={labelledBy && isRange ? `${labelledBy} ${thumbId}-${i}` : labelledBy}
           aria-describedby={props['aria-describedby']}
           aria-invalid={props['aria-invalid']}
         />

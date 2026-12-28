@@ -76,6 +76,24 @@ return (
 );
 ```
 
+## Accessible Name
+
+Give each slider a name with `aria-label`, or point `aria-labelledby` at visible text. Range thumbs add "Minimum value" and "Maximum value" after it:
+
+<ComponentPreview title="Named Sliders">
+  <div className="flex flex-col gap-6 w-64">
+    <Slider defaultValue={[50]} aria-label="Volume" />
+    <Slider defaultValue={[20, 80]} aria-label="Price" />
+  </div>
+
+  <PreviewCode>
+```tsx
+<Slider defaultValue={[50]} aria-label="Volume" />
+<Slider defaultValue={[20, 80]} aria-label="Price" />
+```
+  </PreviewCode>
+</ComponentPreview>
+
 ## Vertical
 
 ```tsx
@@ -142,6 +160,16 @@ return (
       description: 'Disable the slider',
     },
     {
+      name: 'aria-label',
+      type: 'string',
+      description: 'Names the thumbs. Applied to every thumb, not to the root',
+    },
+    {
+      name: 'aria-labelledby',
+      type: 'string',
+      description: 'Id of the text that names the thumbs. Applied to every thumb, not to the root. Wins over aria-label',
+    },
+    {
       name: 'aria-describedby',
       type: 'string',
       description: 'Id of the text that describes the control. Also applied to every thumb. FormField sets it',
@@ -157,9 +185,10 @@ return (
 ## Accessibility
 
 - Thumbs have `role="slider"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`
-- Range sliders label thumbs as "Minimum value" and "Maximum value" by default
-- As the direct child of a FormField, each thumb takes its name from the field label and carries the field's error and invalid state. Range thumbs add their own label after it, for example "Price Minimum value"
-- Override with the standard `aria-label` prop on the root when you need a custom label like "Volume"
+- Without a name of its own, a single thumb is "Value" and range thumbs are "Minimum value" and "Maximum value"
+- `aria-label` or `aria-labelledby` on the Slider names its thumbs, for example "Volume". Range thumbs add their own label after it, for example "Price Minimum value"
+- As the direct child of a FormField, each thumb takes its name from the field label and carries the field's error and invalid state.
+- When several names are given, `aria-labelledby` wins over `aria-label`, and either one wins over the FormField label
 - Full keyboard support: Arrow keys, Page Up/Down, Home/End
 - No motion to reduce: the thumb tracks the pointer directly and its only transition is a colour crossfade, so there is nothing for `prefers-reduced-motion` to switch off
 
